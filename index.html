@@ -125,11 +125,11 @@ p{margin:0}
 .manifest .cols p b{color:var(--ink);font-weight:500}
 
 /* pilota tú: el vuelo se controla con el scroll */
-.pilot{position:relative;height:340vh;padding:0;border-top:1px solid var(--line)}
-.pilot .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4vw;padding:0 56px 0 calc(var(--bar) + 40px)}
+.pilot{position:relative;height:100vh;padding:0;border-top:1px solid var(--line)}
+.pilot .sticky{position:relative;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4vw;padding:0 56px 0 calc(var(--bar) + 40px)}
 .pilot canvas.back{position:absolute;inset:0;width:100%;height:100%;opacity:.42}
 .pilot .screen{position:relative;height:84vh;aspect-ratio:9/16;z-index:2;box-shadow:0 50px 140px rgba(0,0,0,.7)}
-.pilot .screen canvas{width:100%;height:100%;display:block;background:#111}
+.pilot .screen video{width:100%;height:100%;object-fit:cover;display:block;background:#111}
 .hud{position:absolute;inset:14px;pointer-events:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#fff;text-transform:uppercase}
 .hud i{position:absolute;width:22px;height:22px;border:1.5px solid rgba(255,255,255,.85)}
 .hud i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.hud i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
@@ -340,7 +340,7 @@ p{margin:0}
   <a class="logo" href="#top" aria-label="Inicio">MC</a>
   <nav>
     <a href="#trabajos">Trabajos</a>
-    <a href="#pilota" class="hm">Pilota</a>
+    <a href="#pilota" class="hm">Vuelo</a>
     <a href="#para-quien" class="hm">Para quién</a>
     <a href="#galeria" class="hm">Fotos</a>
     <a href="#sobre-mi">Sobre mí</a>
@@ -436,16 +436,15 @@ p{margin:0}
 <!-- 3 · PILOTA TÚ -->
 <section class="pilot" id="pilota">
   <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.4,1.05,0],"rot":[16,-30,-6],"escala":0.3,"arco":0.2}'></div>
-    <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[1.4,1.05,0],"rot":[16,30,6],"escala":0.3}'></div>
   <div class="sticky">
     <canvas class="back" id="pilotBack" width="9" height="16"></canvas>
     <div class="left">
-      <div class="mono acc" style="margin-bottom:22px">07 — Pilota tú</div>
-      <h3 class="big">Lleva tú<br>el mando</h3>
-      <p>Así se ve un vuelo FPV por los Dolomitas. Baja para avanzar, sube para volver atrás: el scroll es tu mando.</p>
+      <div class="mono acc" style="margin-bottom:22px">07 — En primera persona</div>
+      <h3 class="big">Súbete<br>al dron</h3>
+      <p>Así se ve un vuelo FPV por los Dolomitas: en primera persona, rozando la roca, sin cortes.</p>
     </div>
     <div class="screen">
-      <canvas id="pilot" width="720" height="1280"></canvas>
+      <video id="pilotVid" data-src="media/vuelo.mp4" poster="media/vuelo.jpg" muted loop playsinline preload="none"></video>
       <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i>
         <span class="tl">Rec · FPV</span><span class="tr" id="hudTc">00:00:00</span>
         <span class="bl">Dolomitas · IT</span><span class="cross"></span><span class="bar2"><b id="hudBar"></b></span>
@@ -453,7 +452,7 @@ p{margin:0}
     </div>
     <div class="right">
       <span class="serif">Ni grúa, ni helicóptero. Un dron FPV y un piloto con licencia.</span>
-      <span class="mono hint">Desliza ↓</span>
+      <span class="mono hint">● Reproduciendo</span>
     </div>
   </div>
 </section>
@@ -653,35 +652,21 @@ p{margin:0}
     words.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
-  /* pilota tú: 120 fotogramas; el vuelo se desliza (funde un fotograma con el siguiente) en vez de saltar */
-  const TOTAL = 120, frames = [], pilot = $('#pilota'), pc = $('#pilot'), pctx = pc.getContext('2d'), bc = $('#pilotBack'), bctx = bc.getContext('2d');
+  /* 07: el vuelo arranca solo al llegar a la sección y se pausa al salir; no hace falta seguir con el scroll */
+  const pilot = $('#pilota'), pvid = $('#pilotVid'), bc = $('#pilotBack'), bctx = bc.getContext('2d');
   const hudTc = $('#hudTc'), hudBar = $('#hudBar');
-  let loaded = false, curF = 0, tgtF = 0, drawnF = -1;
-  function loadFrames(){
-    if (loaded) return; loaded = true;
-    const order = [...Array(TOTAL).keys()].sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0) || a - b);
-    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { drawnF = -1; }; im.src = `media/vuelo/${String(i + 1).padStart(4,'0')}.webp`; frames[i] = im; });
-  }
-  addEventListener('load', () => setTimeout(loadFrames, 600));
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadFrames()), { rootMargin: '250% 0px' }).observe(pilot);
-  const ok = im => im && im.complete && im.naturalWidth;
-  const near = i => { for (let d = 0; d < TOTAL; d++) { if (ok(frames[i - d])) return frames[i - d]; if (ok(frames[i + d])) return frames[i + d]; } return null; };
-  function pilotFrame(y){
-    const top = M.pilot - y;
-    if (!loaded || top > VH || top < -M.pilotH) return;
-    tgtF = Math.min(1, Math.max(0, -top / (M.pilotH - VH))) * (TOTAL - 1);
-    const d = tgtF - curF;
-    curF = Math.abs(d) < .01 ? tgtF : curF + d * .2;
-    if (Math.abs(curF - drawnF) < .004) return;
-    drawnF = curF;
-    const i = Math.floor(curF), a = curF - i, A = near(i), B = near(Math.min(TOTAL - 1, i + 1));
-    if (!A) return;
-    pctx.globalAlpha = 1; pctx.drawImage(A, 0, 0, pc.width, pc.height);
-    if (B && B !== A && a > .02) { pctx.globalAlpha = a; pctx.drawImage(B, 0, 0, pc.width, pc.height); pctx.globalAlpha = 1; }
-    bctx.drawImage(A, 0, 0, bc.width, bc.height);
-    const sec = curF / (TOTAL - 1) * 14;
-    hudTc.textContent = `00:00:${String(Math.floor(sec)).padStart(2,'0')}:${String(Math.floor((sec % 1) * 25)).padStart(2,'0')}`;
-    hudBar.style.transform = `scaleX(${(curF / (TOTAL - 1)).toFixed(3)})`;
+  const cargarVuelo = () => { if (!pvid.src) { pvid.preload = 'auto'; pvid.src = pvid.dataset.src; } };
+  addEventListener('load', () => setTimeout(cargarVuelo, 800));
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && cargarVuelo()), { rootMargin: '150% 0px' }).observe(pilot);
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cargarVuelo(); pvid.play().catch(()=>{}); } else pvid.pause(); }), { threshold: .3 }).observe(pilot);
+  let hudLast = -1;
+  function pilotFrame(){
+    if (pvid.paused || pvid.readyState < 2) return;
+    const t = pvid.currentTime, f = Math.floor(t * 25);
+    if (f === hudLast) return; hudLast = f;
+    if (f % 3 === 0) bctx.drawImage(pvid, 0, 0, bc.width, bc.height);
+    hudTc.textContent = `00:00:${String(Math.floor(t)).padStart(2,'0')}:${String(f % 25).padStart(2,'0')}`;
+    hudBar.style.transform = `scaleX(${(t / (pvid.duration || 14)).toFixed(3)})`;
   }
 
   /* contadores */
@@ -773,8 +758,7 @@ p{margin:0}
     VH = probe.offsetHeight || innerHeight; VW = innerWidth;
     M.wrap = absTop(wrap); M.wrapEnd = M.wrap + wrap.offsetHeight - VH;
     M.say = absTop(say); M.sayH = say.offsetHeight;
-    M.pilot = absTop(pilot); M.pilotH = pilot.offsetHeight;
-    track.style.transform = 'none';
+        track.style.transform = 'none';
     M.ruta = absTop(ruta); M.rutaH = ruta.offsetHeight;
     M.travel = Math.max(0, track.scrollWidth - VW);
     M.panC = pans.map(p => p.offsetLeft + p.offsetWidth / 2);
@@ -794,7 +778,7 @@ p{margin:0}
     prev = now;
     const y = scrollY;
     if (y !== lastY) { scenesFrame(y); sayFrame(y); rutaFrame(y); tunelFrame(y); lastY = y; }
-    pilotFrame(y);
+    pilotFrame();
     requestAnimationFrame(loop);
   })(prev);
 
