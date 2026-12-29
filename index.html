@@ -75,8 +75,10 @@ p{margin:0}
 .scenes{height:640vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .scene{position:absolute;inset:0;overflow:hidden;background:#000;will-change:clip-path}
-.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
-.scene.blur .bg{filter:blur(28px) brightness(.55);transform:scale(1.25)}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);will-change:transform}
+.scene.blur .bg,.scene.vert .bgimg{filter:blur(28px) brightness(.55);transform:scale(1.25)}
+.scene.vert .bgvid{display:none}
+.scene.vert .vframe{right:var(--fr,8vw);height:78vh}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.2) 100%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 45%);pointer-events:none}
 .scene .in{position:absolute;inset:0;z-index:2;padding:28px 56px 34px calc(var(--bar) + 40px);display:flex;flex-direction:column;justify-content:flex-end}
 .scene .kick{display:flex;gap:18px;align-items:center;margin-bottom:18px}
@@ -294,6 +296,8 @@ p{margin:0}
   .progress{left:18px;right:18px;top:46px}
   .vtext{right:10px}.vtext span{font-size:7vh}
   .frame{right:50%;transform:translate(50%,-62%);height:52vh}
+  .scene.vert .bgimg,.scene.vert .vframe{display:none}
+  .scene.vert .bgvid{display:block}
   .blk{padding:90px 18px 110px}
   .manifest .cols{grid-template-columns:1fr;gap:20px;margin-top:48px}
   .pilot .sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:70px 18px 80px;align-items:start;gap:18px}
@@ -359,15 +363,15 @@ p{margin:0}
 <div class="scenes" id="trabajos">
   <!-- marcas invisibles: dónde está el dron al empezar cada escena -->
   <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.5,0.55,0],"rot":[18,-35,0],"escala":0.5,"cam":[0,0,6],"luz":1.7,"opacidad":1,"objetos":{"vuelo":{"opacidad":0,"pos":[-3.4,-0.9,0.6],"escala":0.32}}}'></div>
-  <div class="m3d-seccion marca" style="top:100vh" data-3d='{"pos":[1.2,0.8,0],"rot":[24,-70,-10],"escala":0.42,"arco":0.15}'></div>
+  <div class="m3d-seccion marca" style="top:100vh" data-3d='{"pos":[-0.3,1.0,0],"rot":[24,-70,-10],"escala":0.42,"arco":0.15}'></div>
   <div class="m3d-seccion marca" style="top:200vh" data-3d='{"pos":[1.5,0.75,0.3],"rot":[14,40,12],"escala":0.44,"arco":0.2}'></div>
   <div class="m3d-seccion marca" style="top:300vh" data-3d='{"pos":[0.1,0.9,0.2],"rot":[20,140,-8],"escala":0.38,"arco":0.2}'></div>
-  <div class="m3d-seccion marca" style="top:400vh" data-3d='{"pos":[1.5,0.8,0.3],"rot":[18,-40,-12],"escala":0.44,"arco":0.2}'></div>
+  <div class="m3d-seccion marca" style="top:400vh" data-3d='{"pos":[-0.3,0.95,0.3],"rot":[18,-40,-12],"escala":0.44,"arco":0.2}'></div>
   <div class="m3d-seccion marca" style="top:500vh" data-3d='{"pos":[1.6,0.9,0],"rot":[16,-110,8],"escala":0.4,"arco":0.15}'></div>
 
   <div class="stage" id="stage">
     <div class="scene hero live">
-      <video class="bg" src="media/intro.mp4" poster="media/intro.jpg" autoplay muted loop playsinline></video>
+      <video class="bg" poster="media/intro.jpg" autoplay muted loop playsinline><source src="media/intro-v.mp4" type="video/mp4" media="(orientation: portrait)"><source src="media/intro.mp4" type="video/mp4"></video>
       <div class="top mono"><span>_matteo.mov</span><span class="rec"><i></i>Rec</span></div>
       <div class="in">
         <div class="kick mono"><span class="n">Videógrafo · Piloto FPV</span><span>Licencia AESA A2 / STS</span></div>
@@ -375,8 +379,9 @@ p{margin:0}
         <div class="foot"><p>Matteo Carofei. Deporte de resistencia, montaña, documentales y marcas, desde el aire y a pie de carrera.</p><span class="mono">Desliza ↓</span></div>
       </div>
     </div>
-    <div class="scene" data-video="media/dolomitas.mp4" data-title="Dolomitas">
-      <video class="bg" data-src="media/dolomitas-loop.mp4" poster="media/dolomitas.jpg" muted loop playsinline preload="none"></video>
+    <div class="scene vert" style="--fr:15vw" data-video="media/dolomitas.mp4" data-title="Dolomitas">
+      <img class="bg bgimg" src="media/dolomitas.jpg" alt=""><video class="bg bgvid" data-src="media/dolomitas-loop.mp4" poster="media/dolomitas.jpg" muted loop playsinline preload="none"></video>
+      <div class="frame vframe"><video data-src="media/dolomitas-loop.mp4" poster="media/dolomitas.jpg" muted loop playsinline preload="none"></video></div>
       <div class="vtext" aria-hidden="true"><span class="fill">Rodado en</span><span>los Dolomitas</span></div>
       <div class="in">
         <div class="kick mono"><span class="n">01</span><span>FPV · Italia</span></div>
@@ -401,8 +406,9 @@ p{margin:0}
         <div class="foot"><p>A pie de carrera: salida del agua, transiciones y meta.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
       </div>
     </div>
-    <div class="scene" data-video="media/gambia.mp4" data-title="Gambia">
-      <video class="bg" data-src="media/gambia-loop.mp4" poster="media/gambia.jpg" muted loop playsinline preload="none"></video>
+    <div class="scene vert" data-video="media/gambia.mp4" data-title="Gambia">
+      <img class="bg bgimg" src="media/gambia.jpg" alt=""><video class="bg bgvid" data-src="media/gambia-loop.mp4" poster="media/gambia.jpg" muted loop playsinline preload="none"></video>
+      <div class="frame vframe"><video data-src="media/gambia-loop.mp4" poster="media/gambia.jpg" muted loop playsinline preload="none"></video></div>
       <div class="in">
         <div class="kick mono"><span class="n">04</span><span>Documental · dron</span></div>
         <h2 class="big"><span class="reveal"><b>Gambia</b></span></h2>
@@ -603,7 +609,7 @@ p{margin:0}
   const wrap = $('#trabajos'), scenes = $$('.scene'), N = scenes.length;
   scenes.forEach(() => $('#progress').insertAdjacentHTML('beforeend', '<i><b></b></i>'));
   const bars = $$('#progress b');
-  const bgs = scenes.map(sc => $('.bg', sc)), bgBase = scenes.map(sc => sc.classList.contains('blur') ? 1.25 : 1.08);
+  const bgs = scenes.map(sc => $('.bg', sc)), bgBase = scenes.map(sc => sc.classList.contains('blur') || sc.classList.contains('vert') ? 1.25 : 1.05);
   const clipCache = [], barCache = [];
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
   scenes.forEach((sc, i) => sc.style.zIndex = i);
@@ -627,11 +633,11 @@ p{margin:0}
       } else clip = 'polygon(0 100%,100% 125%,100% 125%,0 125%)';
       if (clipCache[i] !== clip) { scenes[i].style.clipPath = clip; clipCache[i] = clip; }
     }
-    if (bgs[k]) bgs[k].style.transform = `scale(${(bgBase[k] - p * .06).toFixed(4)})`;
+    if (bgs[k]) bgs[k].style.transform = `scale(${(bgBase[k] - p * .04).toFixed(4)})`;
     const active = (p > .7 && k + 1 < N) ? k + 1 : k;
     if (active !== last) {
       scenes.forEach((sc, i) => { sc.classList.toggle('live', i === active); $$('video', sc).forEach(v => {
-        if (i === active || i === active + 1) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }); });
+        if ((i === active || i === active + 1) && v.offsetParent) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }); });
       last = active;
     }
     for (let i = 0; i < N; i++) { const v = i < k ? 1 : i === k ? +p.toFixed(3) : 0; if (barCache[i] !== v) { bars[i].style.transform = `scaleX(${v})`; barCache[i] = v; } }
