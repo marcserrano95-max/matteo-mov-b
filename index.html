@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo Carofei — El esfuerzo, contado en grande</title>
+<meta name="description" content="Matteo Carofei, videógrafo y piloto de drones FPV con licencia AESA. Deporte, montaña, documentales y marcas. Barcelona · Roma.">
+<meta property="og:title" content="Matteo Carofei — Videógrafo y piloto FPV">
+<meta property="og:description" content="El esfuerzo, contado en grande. Barcelona · Roma.">
+<meta property="og:image" content="media/intro.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0b; --ink:#f4f1ea; --mute:rgba(244,241,234,.6); --line:rgba(244,241,234,.16);
+  --acc:#ff4a1c; --bar:64px;
+  --big:"Anton", Impact, "Arial Narrow", sans-serif;
+  --sans:"Inter", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);font-size:15px;line-height:1.45;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.big{font-family:var(--big);font-weight:400;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+
+/* grano */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.09;animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,3%)}100%{transform:translate(0,0)}}
+
+/* barra vertical de color */
+.bar{position:fixed;left:0;top:0;bottom:0;width:var(--bar);background:var(--acc);color:#0b0b0b;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0}
+.bar .logo{font-family:var(--big);font-size:26px;line-height:1;letter-spacing:.02em}
+.bar nav{display:flex;flex-direction:column;gap:26px;align-items:center}
+.bar nav a{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:opacity .2s}
+.bar nav a:hover{opacity:.55}
+.bar .wa{width:36px;height:36px;border-radius:50%;background:#0b0b0b;color:var(--acc);display:grid;place-items:center}
+.bar .wa svg{width:18px;height:18px}
+
+/* hora local */
+.clock{position:fixed;right:14px;top:18px;z-index:50;writing-mode:vertical-rl;mix-blend-mode:difference;display:flex;gap:14px;align-items:center}
+.clock i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block}
+
+/* escenas a pantalla completa con corte en diagonal */
+.scenes{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;background:#000;will-change:clip-path}
+.scene video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s}
+.scene.blur video.bg{filter:blur(28px) brightness(.55);transform:scale(1.25)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.25) 100%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 45%);pointer-events:none}
+.scene .in{position:absolute;inset:0;z-index:2;padding:28px 56px 34px calc(var(--bar) + 40px);display:flex;flex-direction:column;justify-content:flex-end}
+.scene .kick{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.scene .kick .n{color:var(--acc)}
+.scene h2{font-size:clamp(64px,11.5vw,210px)}
+.scene .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
+.scene .foot p{max-width:42ch;color:var(--mute);font-size:15px}
+.play{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px 0 8px;border-radius:999px;background:var(--ink);color:#0b0b0b;font-weight:600;font-size:14px;transition:background .2s,transform .2s}
+.play:hover{background:var(--acc);transform:translateY(-2px)}
+.play span{width:38px;height:38px;border-radius:50%;background:#0b0b0b;color:var(--ink);display:grid;place-items:center;font-size:12px}
+.reveal{display:block;overflow:hidden}
+.reveal > b{display:block;font-weight:400;transform:translateY(102%);transition:transform 1s cubic-bezier(.2,.8,.1,1)}
+.scene.live .reveal > b{transform:none}
+.scene.live .reveal:nth-child(2) > b{transition-delay:.08s}
+.scene.live .reveal:nth-child(3) > b{transition-delay:.16s}
+/* hero */
+.hero h1{font-size:clamp(70px,14.2vw,260px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .top{position:absolute;top:22px;left:calc(var(--bar) + 40px);right:60px;z-index:2;display:flex;justify-content:space-between}
+.rec{display:flex;gap:8px;align-items:center}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+/* texto vertical enorme */
+.vtext{position:absolute;z-index:2;right:84px;top:0;bottom:0;display:flex;gap:2vh;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);pointer-events:none}
+.vtext span{font-family:var(--big);text-transform:uppercase;font-size:min(11vh,9vw);line-height:.84;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.vtext span.fill{color:var(--ink);-webkit-text-stroke:0}
+/* vídeo vertical enmarcado */
+.frame{position:absolute;z-index:2;right:7vw;top:46%;height:70vh;aspect-ratio:var(--ar,.5625);transform:translateY(-50%);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.frame video{width:100%;height:100%;object-fit:cover}
+.progress{position:absolute;z-index:3;left:calc(var(--bar) + 40px);right:56px;top:22px;display:flex;gap:6px}
+.progress i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.progress i b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* secciones normales */
+section.blk{position:relative;padding:120px 56px 120px calc(var(--bar) + 40px);border-top:1px solid var(--line)}
+.blk .lab{display:flex;justify-content:space-between;margin-bottom:46px;color:var(--mute)}
+.blk h3{font-size:clamp(54px,8vw,150px)}
+/* fotos en movimiento */
+.marquee{overflow:hidden;margin:0 -56px 0 calc(-1 * (var(--bar) + 40px));padding:6px 0}
+.marquee .track{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}
+.marquee.rev .track{animation-direction:reverse;animation-duration:70s}
+.marquee img{height:34vh;width:auto;filter:grayscale(.2);transition:filter .3s}
+.marquee img:hover{filter:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* servicios */
+.services{list-style:none;border-top:1px solid var(--line)}
+.services li{display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s}
+.services li:hover{padding-left:16px;color:var(--acc)}
+.services .big{font-size:clamp(40px,6vw,104px)}
+.services p{color:var(--mute);max-width:34ch;font-size:14px}
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(260px,32%) 1fr;gap:6vw;align-items:end}
+.about img{width:100%;aspect-ratio:.8;object-fit:cover}
+.about .txt p{font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:30ch;margin-bottom:28px}
+.about dl{display:grid;grid-template-columns:120px 1fr;gap:12px 20px;color:var(--mute);font-size:14px;max-width:560px}
+.about dd{color:var(--ink)}
+/* contacto */
+.cta{text-align:left;padding-bottom:60px}
+.cta a.huge{display:block;white-space:nowrap;font-family:var(--big);text-transform:uppercase;font-size:clamp(64px,15.5vw,300px);line-height:.82;letter-spacing:-.01em;transition:color .25s}
+.cta a.huge:hover{color:var(--acc)}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;justify-content:space-between;color:var(--mute)}
+.cta .row a{color:var(--ink);border-bottom:1px solid var(--line)}
+
+/* reproductor */
+.player{position:fixed;inset:0;z-index:95;background:rgba(8,8,8,.97);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.player.open{opacity:1;pointer-events:auto}
+.player .t{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 16px calc(var(--bar) + 20px)}
+.player .t b{font-family:var(--big);font-weight:400;font-size:28px;text-transform:uppercase}
+.player .scr{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:0 20px 20px calc(var(--bar) + 20px)}
+.player video{max-width:100%;max-height:100%;background:#000}
+
+@media (max-width:809px){
+  :root{--bar:0px}
+  .bar{top:auto;left:0;right:0;bottom:0;width:auto;height:56px;flex-direction:row;padding:0 14px}
+  .bar nav{flex-direction:row;gap:18px}
+  .bar nav a{writing-mode:horizontal-tb;transform:none}
+  .clock{display:none}
+  .bar nav a{white-space:nowrap}
+  .bar nav a[href="#fotografia"]{display:none}
+  .scene .in{padding:24px 18px 90px 18px}
+  .scene .foot{flex-direction:column;align-items:flex-start}
+  .hero .top{left:18px;right:44px}
+  .progress{left:18px;right:40px;top:46px}
+  .vtext{right:10px}
+  .vtext span{font-size:7vh}
+  .frame{right:50%;transform:translate(50%,-62%);height:52vh}
+  section.blk{padding:80px 18px 100px}
+  .marquee{margin:0 -18px}
+  .marquee img{height:24vh}
+  .services li{grid-template-columns:40px 1fr}
+  .services p{grid-column:2}
+  .about{grid-template-columns:1fr}
+  .about img{width:75%}
+  .player .t,.player .scr{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){.grain,.marquee .track,.rec i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="noise" width="160" height="160" hidden></canvas>
+<div class="grain" id="grain"></div>
+
+<aside class="bar">
+  <a class="logo" href="#top" aria-label="Inicio">MC</a>
+  <nav>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#fotografia">Fotografía</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre-mi">Sobre mí</a>
+  </nav>
+  <a class="wa" href="https://wa.me/34670207660?text=Hola%20Matteo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>
+  </a>
+</aside>
+<div class="clock mono" aria-label="Hora local"><i></i><span>Barcelona · Roma</span><span id="clock">00:00:00</span></div>
+
+<main id="top">
+<div class="scenes" id="trabajos">
+  <div class="stage" id="stage">
+
+    <div class="scene hero live" data-loop="media/intro.mp4">
+      <video class="bg" src="media/intro.mp4" poster="media/intro.jpg" autoplay muted loop playsinline></video>
+      <div class="top mono"><span>_matteo.mov</span><span class="rec"><i></i>Rec</span></div>
+      <div class="in">
+        <div class="kick mono"><span class="n">Videógrafo · Piloto FPV</span><span>Licencia AESA A2 / STS</span></div>
+        <h1 class="big"><span class="reveal"><b>El esfuerzo,</b></span><span class="reveal"><b>contado <em>en grande.</em></b></span></h1>
+        <div class="foot"><p>Matteo Carofei. Deporte de resistencia, montaña, documentales y marcas, desde el aire y a pie de carrera.</p><span class="mono">Desliza ↓</span></div>
+      </div>
+    </div>
+
+    <div class="scene" data-video="media/dolomitas.mp4" data-title="Dolomitas">
+      <video class="bg" data-src="media/dolomitas-loop.mp4" poster="media/dolomitas.jpg" muted loop playsinline preload="none"></video>
+      <div class="vtext" aria-hidden="true"><span class="fill">Rodado en</span><span>los Dolomitas</span></div>
+      <div class="in">
+        <div class="kick mono"><span class="n">01</span><span>FPV · Italia</span></div>
+        <h2 class="big"><span class="reveal"><b>Entre</b></span><span class="reveal"><b>picos</b></span></h2>
+        <div class="foot"><p>Vuelo FPV pegado a la roca, de las crestas a los lagos.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
+      </div>
+    </div>
+
+    <div class="scene" data-video="media/mclaren.mp4" data-title="Un día con McLaren">
+      <video class="bg" data-src="media/mclaren-loop.mp4" poster="media/mclaren.jpg" muted loop playsinline preload="none"></video>
+      <div class="in">
+        <div class="kick mono"><span class="n">02</span><span>Marca · Circuit de Barcelona-Catalunya</span></div>
+        <h2 class="big"><span class="reveal"><b>Un día</b></span><span class="reveal"><b>con McLaren</b></span></h2>
+        <div class="foot"><p>La jornada de un ingeniero, del box a la pista.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
+      </div>
+    </div>
+
+    <div class="scene blur" data-video="media/triatlon.mp4" data-title="Alpe Triathlon">
+      <video class="bg" data-src="media/triatlon-loop.mp4" poster="media/triatlon.jpg" muted loop playsinline preload="none"></video>
+      <div class="frame" style="--ar:.8"><video data-src="media/triatlon-loop.mp4" poster="media/triatlon.jpg" muted loop playsinline preload="none"></video></div>
+      <div class="in">
+        <div class="kick mono"><span class="n">03</span><span>Entre bastidores · gimbal</span></div>
+        <h2 class="big"><span class="reveal"><b>Alpe</b></span><span class="reveal"><b>Triathlon</b></span></h2>
+        <div class="foot"><p>A pie de carrera: salida del agua, transiciones y meta.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
+      </div>
+    </div>
+
+    <div class="scene" data-video="media/gambia.mp4" data-title="Gambia">
+      <video class="bg" data-src="media/gambia-loop.mp4" poster="media/gambia.jpg" muted loop playsinline preload="none"></video>
+      <div class="in">
+        <div class="kick mono"><span class="n">04</span><span>Documental · dron</span></div>
+        <h2 class="big"><span class="reveal"><b>Gambia</b></span></h2>
+        <div class="foot"><p>La costa de los pescadores, desde el cielo.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
+      </div>
+    </div>
+
+    <div class="scene" data-video="media/bikepacking.mp4" data-title="Bikepacking">
+      <video class="bg" data-src="media/bikepacking-loop.mp4" poster="media/bikepacking.jpg" muted loop playsinline preload="none"></video>
+      <div class="in">
+        <div class="kick mono"><span class="n">05</span><span>Viaje en bici · norte de España</span></div>
+        <h2 class="big"><span class="reveal"><b>Kilómetros,</b></span><span class="reveal"><b>niebla y costa</b></span></h2>
+        <div class="foot"><p>Bikepacking: la ruta contada pedalada a pedalada.</p><button class="play"><span>▶</span>Ver vídeo</button></div>
+      </div>
+    </div>
+
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </div>
+</div>
+
+<section class="blk" id="fotografia">
+  <div class="lab mono"><span>06 — Fotografía de viaje</span><span>Nepal · Camboya · Roma</span></div>
+  <h3 class="big" style="margin-bottom:56px">También en<br>fotografía fija</h3>
+  <div class="marquee"><div class="track" id="mq1"></div></div>
+  <div class="marquee rev"><div class="track" id="mq2"></div></div>
+</section>
+
+<section class="blk" id="servicios">
+  <div class="lab mono"><span>07 — Servicios</span><span>Barcelona · Roma · donde haga falta</span></div>
+  <ul class="services">
+    <li><span class="mono">01</span><span class="big">Eventos deportivos</span><p>Triatlón, ciclismo, HYROX: la carrera, el ambiente y lo que pasa entre bastidores.</p></li>
+    <li><span class="mono">02</span><span class="big">FPV y dron</span><p>Vuelos con licencia AESA (A2 / STS) para tomas imposibles desde el suelo.</p></li>
+    <li><span class="mono">03</span><span class="big">Documentales</span><p>Historias de personas y lugares, de Gambia a los Alpes.</p></li>
+    <li><span class="mono">04</span><span class="big">Marcas</span><p>Piezas para redes y campañas con estética de cine.</p></li>
+  </ul>
+</section>
+
+<section class="blk" id="sobre-mi">
+  <div class="lab mono"><span>08 — Sobre mí</span><span>Matteo Carofei</span></div>
+  <div class="about">
+    <img src="media/matteo.jpg" alt="Matteo Carofei con su cámara de cine" loading="lazy">
+    <div class="txt">
+      <h3 class="big" style="margin-bottom:32px">Ciao,<br>soy Matteo.</h3>
+      <p>Videógrafo y piloto de drones FPV entre Barcelona y Roma. Grabo el esfuerzo con luz natural y mucho movimiento.</p>
+      <dl>
+        <dt class="mono">Licencia</dt><dd>Piloto de drones AESA (A2 / STS)</dd>
+        <dt class="mono">Base</dt><dd>Barcelona · Roma — disponible para viajar</dd>
+        <dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener">@_matteo.mov</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="blk cta" id="contacto">
+  <div class="lab mono"><span>09 — ¿Ruedas algo?</span><span>Respuesta por WhatsApp</span></div>
+  <a class="huge" href="https://wa.me/34670207660?text=Hola%20Matteo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener">Hablemos →</a>
+  <div class="row mono">
+    <a href="https://wa.me/34670207660" target="_blank" rel="noopener">WhatsApp +34 670 20 76 60</a>
+    <a href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener">Instagram @_matteo.mov</a>
+    <span>© 2026 Matteo Carofei</span>
+  </div>
+</section>
+</main>
+
+<div class="player" id="player" role="dialog" aria-modal="true">
+  <div class="t"><b id="pTitle"></b><button class="mono" id="pClose">Cerrar ✕</button></div>
+  <div class="scr"><video id="pVideo" controls playsinline></video></div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* grano */
+  const cv = $('#noise'), cx = cv.getContext('2d'), id = cx.createImageData(160, 160);
+  for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i+1] = id.data[i+2] = v; id.data[i+3] = 255; }
+  cx.putImageData(id, 0, 0); $('#grain').style.background = `url(${cv.toDataURL()})`;
+
+  /* hora local de Barcelona y Roma (misma zona) */
+  const ck = $('#clock');
+  const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const tick = () => ck.textContent = fmt.format(new Date()); tick(); setInterval(tick, 1000);
+
+  /* escenas: cada una entra con un corte en diagonal */
+  const wrap = $('#trabajos'), scenes = $$('.scene'), N = scenes.length;
+  const prog = $('#progress');
+  scenes.forEach(() => prog.insertAdjacentHTML('beforeend', '<i><b></b></i>'));
+  const bars = $$('#progress b');
+  const H = () => innerHeight;
+  function size(){ wrap.style.height = (N * H() * 1.0 + H() * .4) + 'px'; }
+  size(); addEventListener('resize', size);
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const load = s => $$('video[data-src]', s).forEach(v => { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); });
+  let last = -1;
+  function frame(){
+    const s = Math.max(0, scrollY - wrap.offsetTop), u = s / H();
+    const k = Math.min(N - 1, Math.floor(u)), p = Math.min(1, u - k);
+    scenes.forEach((sc, i) => {
+      let clip;
+      if (i <= k) clip = 'polygon(0 0,100% 0,100% 100%,0 100%)';
+      else if (i === k + 1) {
+        const e = ease(Math.min(1, Math.max(0, (p - .25) / .75)));
+        const yR = (1 - e) * 125 - 25, yL = yR + 25;   // borde inclinado
+        clip = `polygon(0 ${yL}%,100% ${yR}%,100% 100%,0 100%)`;
+        if (e > 0) load(sc);
+      } else clip = 'polygon(0 100%,100% 125%,100% 125%,0 125%)';
+      sc.style.clipPath = clip;
+      sc.style.zIndex = i;
+      const bg = $('video.bg', sc); if (bg) bg.style.transform = i === k ? `scale(${(sc.classList.contains('blur')?1.25:1.08) - p*.06})` : '';
+    });
+    const active = (p > .7 && k + 1 < N) ? k + 1 : k;
+    if (active !== last) {
+      scenes.forEach((sc, i) => { sc.classList.toggle('live', i === active); $$('video', sc).forEach(v => { if (i === active || i === active + 1) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else if (i !== active - 1) v.pause(); }); });
+      last = active;
+    }
+    bars.forEach((b, i) => b.style.transform = `scaleX(${i < k ? 1 : i === k ? p : 0})`);
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* reproductor */
+  const player = $('#player'), pv = $('#pVideo');
+  $$('.scene[data-video]').forEach(sc => {
+    const open = () => { $('#pTitle').textContent = sc.dataset.title; pv.src = sc.dataset.video; player.classList.add('open'); pv.play().catch(()=>{}); };
+    $('.play', sc).addEventListener('click', open);
+  });
+  const close = () => { player.classList.remove('open'); pv.pause(); pv.removeAttribute('src'); pv.load(); };
+  $('#pClose').onclick = close; addEventListener('keydown', e => e.key === 'Escape' && close());
+
+  /* fotos en movimiento */
+  const ph = ['f29','f35','f32','f34','f37','f30','f36','f33','f31'];
+  const row = (el, list) => { const html = list.map(f => `<img src="media/fotos/${f}.jpg" alt="" loading="lazy">`).join(''); el.innerHTML = html + html; };
+  row($('#mq1'), ph.slice(0, 5)); row($('#mq2'), ph.slice(4).concat(ph.slice(0, 1)));
+
+  /* enlaces de la barra a cada escena */
+  $$('.bar nav a, .bar .logo').forEach(a => a.addEventListener('click', e => {
+    const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault();
+    scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: 'smooth' });
+  }));
+})();
+</script>
+</body>
+</html>
