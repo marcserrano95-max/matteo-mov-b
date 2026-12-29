@@ -168,7 +168,7 @@ function arrancar(main) {
   // Scroll suave + integración con ScrollTrigger (receta oficial de Lenis)
   let lenis = null;
   if (!reducido) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, anchors: true });
+    lenis = new Lenis({ lerp: 0.14, smoothWheel: true, syncTouch: false, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.lagSmoothing(0);
   }
@@ -200,7 +200,7 @@ function arrancar(main) {
 function iniciar3D({ main, canvas, cfg, secciones, estados, defs, api, lenis, resolverListo }) {
   let renderer;
   try {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     renderer = new THREE.WebGLRenderer({
       canvas, alpha: true, antialias: dpr <= 1.5, powerPreference: 'high-performance',
     });
@@ -746,7 +746,7 @@ function iniciar3D({ main, canvas, cfg, secciones, estados, defs, api, lenis, re
 
     timeline = gsap.timeline({
       defaults: { ease: 'power1.inOut', lazy: false, immediateRender: false },
-      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: reducido ? true : 1 },
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: reducido ? true : 0.35 },
     });
     for (let i = 1; i < estados.length; i++) {
       const ini = puntos[i - 1];
@@ -968,7 +968,7 @@ function iniciarFotogramas({ main, canvas, cfg, api, lenis, resolverListo }) {
   })();
 
   function ajustar() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(innerWidth * dpr);
     canvas.height = Math.round(innerHeight * dpr);
     canvas.style.width = innerWidth + 'px';
@@ -1022,7 +1022,7 @@ function iniciarPoster({ canvas, cfg, api, lenis, resolverListo }) {
   // primera pantalla para no pelearse con el texto de las demás secciones
   function pintar() {
     if (!img.complete || !img.width) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(innerWidth * dpr);
     canvas.height = Math.round(innerHeight * dpr);
     canvas.style.width = innerWidth + 'px';

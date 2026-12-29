@@ -22,6 +22,7 @@
   }
 }
 </script>
+<link rel="preload" href="media/dron.glb" as="fetch" crossorigin>
 <link rel="stylesheet" href="motor-3d/motor3d.css">
 <style>
 :root{
@@ -53,7 +54,7 @@ p{margin:0}
 .marca{position:absolute!important;left:0;width:1px;height:1px;min-height:0!important;padding:0!important;margin:0!important;display:block!important;pointer-events:none}
 
 /* grano */
-.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.085;animation:grain .5s steps(4) infinite}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,3%)}100%{transform:translate(0,0)}}
 
 /* barra vertical */
@@ -70,10 +71,11 @@ p{margin:0}
 
 /* ===== escenas de vídeo con corte en diagonal ===== */
 .scenes{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scenes{height:640vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
 .scene{position:absolute;inset:0;overflow:hidden;background:#000;will-change:clip-path}
-.scene video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
-.scene.blur video.bg{filter:blur(28px) brightness(.55);transform:scale(1.25)}
+.scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.scene.blur .bg{filter:blur(28px) brightness(.55);transform:scale(1.25)}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.2) 100%),linear-gradient(0deg,rgba(0,0,0,.6),transparent 45%);pointer-events:none}
 .scene .in{position:absolute;inset:0;z-index:2;padding:28px 56px 34px calc(var(--bar) + 40px);display:flex;flex-direction:column;justify-content:flex-end}
 .scene .kick{display:flex;gap:18px;align-items:center;margin-bottom:18px}
@@ -122,9 +124,9 @@ p{margin:0}
 .manifest .cols p b{color:var(--ink);font-weight:500}
 
 /* pilota tú: el vuelo se controla con el scroll */
-.pilot{height:340vh;padding:0;border-top:1px solid var(--line)}
+.pilot{position:relative;height:340vh;padding:0;border-top:1px solid var(--line)}
 .pilot .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4vw;padding:0 56px 0 calc(var(--bar) + 40px)}
-.pilot canvas.back{position:absolute;inset:0;width:100%;height:100%;filter:blur(40px) brightness(.38) saturate(1.2);transform:scale(1.2)}
+.pilot canvas.back{position:absolute;inset:0;width:100%;height:100%;opacity:.42}
 .pilot .screen{position:relative;height:84vh;aspect-ratio:9/16;z-index:2;box-shadow:0 50px 140px rgba(0,0,0,.7)}
 .pilot .screen canvas{width:100%;height:100%;display:block;background:#111}
 .hud{position:absolute;inset:14px;pointer-events:none;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#fff;text-transform:uppercase}
@@ -159,8 +161,8 @@ p{margin:0}
 /* para quién */
 .who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{position:relative;aspect-ratio:3/4.4;overflow:hidden;background:#151515;cursor:default}
-.card img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(.35) brightness(.72);transition:filter .6s,transform 1.4s cubic-bezier(.2,.8,.1,1)}
-.card:hover img{filter:none;transform:scale(1.04)}
+.card img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(.35) brightness(.72);transition:filter .6s;will-change:transform}
+.card:hover img{filter:none}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 55%)}
 .card .c{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
 .card .c .mono{color:var(--acc)}
@@ -232,7 +234,8 @@ p{margin:0}
 }
 @media (max-width:809px){
   :root{--bar:0px}
-  #escena3d{transition:opacity .5s}
+  #escena3d{transition:opacity .8s ease}
+  .grain{display:none}
   #escena3d.lee{opacity:0!important}
   .bar{top:auto;left:0;right:0;bottom:0;width:auto;height:56px;flex-direction:row;padding:0 14px}
   .bar nav{flex-direction:row;gap:16px}
@@ -293,12 +296,12 @@ p{margin:0}
 <!-- 1 · ESCENAS DE VÍDEO -->
 <div class="scenes" id="trabajos">
   <!-- marcas invisibles: dónde está el dron al empezar cada escena -->
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.55,0.75,0],"rot":[18,-35,0],"escala":0.55,"cam":[0,0,6],"luz":1.7,"objetos":{"vuelo":{"opacidad":0,"pos":[-3.4,-0.6,0.5],"escala":0.35}}}'></div>
-  <div class="m3d-seccion marca" style="top:100vh" data-3d='{"pos":[1.3,1.2,0],"rot":[28,-70,-12],"escala":0.42,"arco":0.3}'></div>
-  <div class="m3d-seccion marca" style="top:200vh" data-3d='{"pos":[1.45,1.05,0.4],"rot":[14,40,14],"escala":0.45,"arco":0.4}'></div>
-  <div class="m3d-seccion marca" style="top:300vh" data-3d='{"pos":[-0.2,1.35,0.2],"rot":[22,140,-8],"escala":0.38,"arco":0.5}'></div>
-  <div class="m3d-seccion marca" style="top:400vh" data-3d='{"pos":[1.7,1.0,0.3],"rot":[20,-40,-15],"escala":0.45,"arco":0.5}'></div>
-  <div class="m3d-seccion marca" style="top:500vh" data-3d='{"pos":[1.6,1.15,0],"rot":[16,-110,10],"escala":0.42,"arco":0.4}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.5,0.55,0],"rot":[18,-35,0],"escala":0.5,"cam":[0,0,6],"luz":1.7,"opacidad":1,"objetos":{"vuelo":{"opacidad":0,"pos":[-3.4,-0.9,0.6],"escala":0.32}}}'></div>
+  <div class="m3d-seccion marca" style="top:100vh" data-3d='{"pos":[1.2,0.8,0],"rot":[24,-70,-10],"escala":0.42,"arco":0.15}'></div>
+  <div class="m3d-seccion marca" style="top:200vh" data-3d='{"pos":[1.5,0.75,0.3],"rot":[14,40,12],"escala":0.44,"arco":0.2}'></div>
+  <div class="m3d-seccion marca" style="top:300vh" data-3d='{"pos":[0.1,0.9,0.2],"rot":[20,140,-8],"escala":0.38,"arco":0.2}'></div>
+  <div class="m3d-seccion marca" style="top:400vh" data-3d='{"pos":[1.5,0.8,0.3],"rot":[18,-40,-12],"escala":0.44,"arco":0.2}'></div>
+  <div class="m3d-seccion marca" style="top:500vh" data-3d='{"pos":[1.6,0.9,0],"rot":[16,-110,8],"escala":0.4,"arco":0.15}'></div>
 
   <div class="stage" id="stage">
     <div class="scene hero live">
@@ -328,7 +331,7 @@ p{margin:0}
       </div>
     </div>
     <div class="scene blur" data-video="media/triatlon.mp4" data-title="Alpe Triathlon">
-      <video class="bg" data-src="media/triatlon-loop.mp4" poster="media/triatlon.jpg" muted loop playsinline preload="none"></video>
+      <img class="bg" src="media/triatlon.jpg" alt="">
       <div class="frame" style="--ar:.8"><video data-src="media/triatlon-loop.mp4" poster="media/triatlon.jpg" muted loop playsinline preload="none"></video></div>
       <div class="in">
         <div class="kick mono"><span class="n">03</span><span>Entre bastidores · gimbal</span></div>
@@ -358,7 +361,7 @@ p{margin:0}
 
 <!-- 2 · MANIFIESTO -->
 <section class="blk manifest" id="como-trabajo">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.75,0.1,0.6],"rot":[24,200,-6],"escala":0.72,"arco":0.3,"luz":1.8}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.75,0.1,0.6],"rot":[24,200,-6],"escala":0.7,"arco":0.2,"luz":1.8}'></div>
   <div class="lab mono"><span><b>06</b> — Cómo trabajo</span><span>Desde dentro de la carrera</span></div>
   <p class="say" id="say">El público ve la carrera desde la valla. Yo la grabo desde dentro: <k>a la altura del esfuerzo,</k> a un metro de la rueda, <k>a ras de la cresta.</k></p>
   <div class="cols">
@@ -369,9 +372,10 @@ p{margin:0}
 
 <!-- 3 · PILOTA TÚ -->
 <section class="pilot" id="pilota">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"opacidad":0,"pos":[2.8,0.4,0],"escala":0.5}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[-2.0,-1.05,0],"rot":[20,60,-8],"escala":0.3,"arco":0}'></div>
+    <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[-2.0,-1.05,0],"rot":[20,100,-8],"escala":0.3}'></div>
   <div class="sticky">
-    <canvas class="back" id="pilotBack" width="72" height="128"></canvas>
+    <canvas class="back" id="pilotBack" width="9" height="16"></canvas>
     <div class="left">
       <div class="mono acc" style="margin-bottom:22px">07 — Pilota tú</div>
       <h3 class="big">Lleva tú<br>el mando</h3>
@@ -393,6 +397,7 @@ p{margin:0}
 
 <!-- 4 · CIFRAS -->
 <section class="blk" id="cifras">
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.4,-0.9,0.3],"rot":[18,20,-6],"escala":0.42,"arco":0.15}'></div>
   <div class="lab mono"><span><b>08</b> — En cifras</span><span>Datos reales</span></div>
   <div class="stats">
     <div class="up"><div class="num"><span class="cnt" data-to="2">0</span><small>bases</small></div><p>Barcelona y Roma. Y disponible para viajar donde esté la historia.</p></div>
@@ -404,7 +409,7 @@ p{margin:0}
 
 <!-- 5 · PARA QUIÉN -->
 <section class="blk" id="para-quien">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"opacidad":0}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.3,0.9,0.2],"rot":[22,-30,6],"escala":0.45,"arco":0.15}'></div>
   <div class="lab mono"><span><b>09</b> — Para quién</span><span>Cuatro tipos de proyecto</span></div>
   <h3 class="big up" style="margin-bottom:64px">Si se mueve,<br><span class="serif acc">se puede contar.</span></h3>
   <div class="who">
@@ -417,8 +422,8 @@ p{margin:0}
 
 <!-- 6 · PROCESO (el dron lo cruza dejando estela) -->
 <section class="blk process" id="proceso">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"opacidad":0,"objetos":{"vuelo":{"opacidad":1,"pos":[-3.3,-0.9,0.6],"rot":[6,70,-12],"escala":0.32}}}'></div>
-  <div class="m3d-seccion marca" style="top:75%" data-3d='{"objetos":{"vuelo":{"opacidad":1,"pos":[3.3,0.9,0.6],"rot":[4,95,8],"escala":0.3,"arco":0.9}}}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.5,0.95,0],"rot":[18,30,-6],"escala":0.4,"arco":0.15,"objetos":{"vuelo":{"opacidad":1,"pos":[-3.3,-0.9,0.6],"rot":[6,70,-12],"escala":0.32}}}'></div>
+  <div class="m3d-seccion marca" style="top:75%" data-3d='{"pos":[1.7,-1.0,0.2],"rot":[18,-20,6],"objetos":{"vuelo":{"opacidad":1,"pos":[3.3,0.6,0.6],"rot":[4,95,8],"escala":0.3,"arco":0.5}}}'></div>
   <div class="lab mono"><span><b>10</b> — Proceso</span><span>De la idea al vídeo final</span></div>
   <h3 class="big up" style="margin-bottom:70px">Cuatro pasos.<br><span class="serif">Cero sorpresas.</span></h3>
   <ol class="steps">
@@ -431,7 +436,7 @@ p{margin:0}
 
 <!-- 7 · GALERÍA -->
 <section class="blk" id="galeria">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"opacidad":0,"objetos":{"vuelo":{"opacidad":0,"pos":[4.6,1.1,0.6]}}}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.6,0.55,0.2],"rot":[22,-60,0],"escala":0.36,"arco":0.15,"objetos":{"vuelo":{"opacidad":0,"pos":[4.6,0.8,0.6]}}}'></div>
   <div class="lab mono"><span><b>11</b> — Fotogramas</span><span>Dolomitas · Gambia · Barcelona · Nepal · Camboya · Roma</span></div>
   <h3 class="big up" style="margin-bottom:56px">Cada toma,<br><span class="serif">una foto.</span></h3>
   <div class="reel"><div class="row" data-speed="0.35" id="r1"></div></div>
@@ -441,7 +446,7 @@ p{margin:0}
 
 <!-- 8 · EQUIPO -->
 <section class="blk" id="equipo">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"opacidad":1,"pos":[-1.45,-1.05,0.3],"rot":[26,150,-10],"escala":0.55,"arco":0.6}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[-1.45,-1.05,0.3],"rot":[26,150,-10],"escala":0.55,"arco":0.2}'></div>
   <div class="lab mono"><span><b>12</b> — Equipo</span><span>Lo que va en la mochila</span></div>
   <div class="kit">
     <p class="note up">Herramientas pequeñas, para estar cerca sin molestar.</p>
@@ -456,7 +461,7 @@ p{margin:0}
 
 <!-- 9 · SOBRE MÍ -->
 <section class="blk" id="sobre-mi">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[-1.6,0.95,0],"rot":[30,220,0],"escala":0.38}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[-1.6,0.95,0],"rot":[30,220,0],"escala":0.38,"arco":0.2}'></div>
   <div class="lab mono"><span><b>13</b> — Sobre mí</span><span>Matteo Carofei</span></div>
   <div class="about">
     <div class="pic"><img src="media/matteo.jpg" alt="Matteo Carofei con su cámara de cine" id="aboutImg" loading="lazy"></div>
@@ -476,7 +481,7 @@ p{margin:0}
 
 <!-- 10 · CIERRE: el dron aterriza junto al botón -->
 <section class="blk cta" id="contacto">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.1,0.3,0.8],"rot":[14,-25,0],"escala":0.62,"arco":0.8,"luz":1.9}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.1,0.3,0.4],"rot":[14,-25,0],"escala":0.62,"arco":0.3,"luz":1.9}'></div>
   <div class="lab mono"><span><b>14</b> — ¿Ruedas algo?</span><span>Respuesta por WhatsApp</span></div>
   <p class="serif up">Cuéntame tu carrera, tu marca o tu historia, y te digo cómo la grabaría.</p>
   <a class="huge" href="https://wa.me/34670207660?text=Hola%20Matteo%2C%20he%20visto%20tu%20web%20y%20quiero%20hablar%20de%20un%20proyecto" target="_blank" rel="noopener">Hablemos →</a>
@@ -507,36 +512,47 @@ p{margin:0}
   const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const tick = () => $('#clock').textContent = fmt.format(new Date()); tick(); setInterval(tick, 1000);
 
+  /* ---------- medidas: se toman una vez (y al cambiar el tamaño), nunca en cada fotograma ---------- */
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:100vh;pointer-events:none;visibility:hidden';
+  document.body.appendChild(probe);
+  let VH = probe.offsetHeight || innerHeight, VW = innerWidth;
+  const absTop = el => el.getBoundingClientRect().top + scrollY;
+  const M = {};
+  let lastY = -1;
+
   /* escenas con corte en diagonal */
   const wrap = $('#trabajos'), scenes = $$('.scene'), N = scenes.length;
   scenes.forEach(() => $('#progress').insertAdjacentHTML('beforeend', '<i><b></b></i>'));
   const bars = $$('#progress b');
-  const H = () => innerHeight;
-  const size = () => { wrap.style.height = (N * H() + H() * .4) + 'px'; };
-  size(); addEventListener('resize', size);
+  const bgs = scenes.map(sc => $('.bg', sc)), bgBase = scenes.map(sc => sc.classList.contains('blur') ? 1.25 : 1.08);
+  const clipCache = [], barCache = [];
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  scenes.forEach((sc, i) => sc.style.zIndex = i);
   let last = -1;
-  function scenesFrame(){
-    const s = Math.max(0, scrollY - wrap.offsetTop), u = s / H();
+  function scenesFrame(y){
+    const s = y - M.wrap;
+    if (s > N * VH + VH && last === N - 1) return;          // ya pasadas: no se toca nada
+    const u = Math.max(0, s) / VH;
     const k = Math.min(N - 1, Math.floor(u)), p = Math.min(1, u - k);
-    scenes.forEach((sc, i) => {
+    for (let i = 0; i < N; i++) {
       let clip;
       if (i <= k) clip = 'none';
       else if (i === k + 1) {
         const e = ease(Math.min(1, Math.max(0, (p - .25) / .75)));
-        const yR = (1 - e) * 125 - 25, yL = yR + 25;
+        const yR = ((1 - e) * 125 - 25).toFixed(2), yL = (+yR + 25).toFixed(2);
         clip = `polygon(0 ${yL}%,100% ${yR}%,100% 100%,0 100%)`;
       } else clip = 'polygon(0 100%,100% 125%,100% 125%,0 125%)';
-      sc.style.clipPath = clip; sc.style.zIndex = i;
-      const bg = $('video.bg', sc); if (bg && i === k) bg.style.transform = `scale(${(sc.classList.contains('blur') ? 1.25 : 1.08) - p * .06})`;
-    });
+      if (clipCache[i] !== clip) { scenes[i].style.clipPath = clip; clipCache[i] = clip; }
+    }
+    if (bgs[k]) bgs[k].style.transform = `scale(${(bgBase[k] - p * .06).toFixed(4)})`;
     const active = (p > .7 && k + 1 < N) ? k + 1 : k;
     if (active !== last) {
       scenes.forEach((sc, i) => { sc.classList.toggle('live', i === active); $$('video', sc).forEach(v => {
         if (i === active || i === active + 1) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }); });
       last = active;
     }
-    bars.forEach((b, i) => b.style.transform = `scaleX(${i < k ? 1 : i === k ? p : 0})`);
+    for (let i = 0; i < N; i++) { const v = i < k ? 1 : i === k ? +p.toFixed(3) : 0; if (barCache[i] !== v) { bars[i].style.transform = `scaleX(${v})`; barCache[i] = v; } }
   }
 
   /* manifiesto palabra a palabra */
@@ -544,38 +560,46 @@ p{margin:0}
   say.innerHTML = say.innerHTML.replace(/<k>(.*?)<\/k>/g, (m, t) => t.split(' ').map(w => `<w class="k">${w}</w>`).join(' '))
     .split(/(<w class="k">.*?<\/w>)/).map(part => part.startsWith('<w') ? part : part.split(' ').map(w => w ? `<w>${w}</w>` : '').join(' ')).join('');
   const words = $$('w', say);
-  function sayFrame(){
-    const r = say.getBoundingClientRect(), h = H();
-    const t = Math.min(1, Math.max(0, (h * .85 - r.top) / (r.height + h * .35)));
+  let sayN = -1;
+  function sayFrame(y){
+    const top = M.say - y;
+    if (top > VH * 1.2 || top < -M.sayH - VH) return;
+    const t = Math.min(1, Math.max(0, (VH * .85 - top) / (M.sayH + VH * .35)));
     const n = Math.round(t * words.length);
+    if (n === sayN) return; sayN = n;
     words.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
   /* pilota tú: secuencia de 120 fotogramas */
   const TOTAL = 120, frames = [], pilot = $('#pilota'), pc = $('#pilot'), pctx = pc.getContext('2d'), bc = $('#pilotBack'), bctx = bc.getContext('2d');
-  let loaded = false, curF = -1;
+  const hudTc = $('#hudTc'), hudBar = $('#hudBar');
+  let loaded = false, curF = -1, wantF = 0;
   function loadFrames(){
     if (loaded) return; loaded = true;
-    for (let i = 1; i <= TOTAL; i++) { const im = new Image(); im.decoding = 'async'; im.src = `media/vuelo/${String(i).padStart(4,'0')}.webp`; im.onload = () => { if (i === 1 || Math.abs(i - 1 - curF) < 2) draw(curF < 0 ? 0 : curF, true); }; frames.push(im); }
+    // primero uno de cada 8 (el vuelo ya se puede recorrer), luego el resto
+    const order = [...Array(TOTAL).keys()].sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0) || a - b);
+    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (Math.abs(i - wantF) < 8) draw(wantF, true); }; im.src = `media/vuelo/${String(i + 1).padStart(4,'0')}.webp`; frames[i] = im; });
   }
   function draw(f, force){
     if (f === curF && !force) return;
-    let im = frames[f]; let j = f;
-    while (im && !im.complete && j > 0) im = frames[--j];
-    if (!im || !im.complete || !im.naturalWidth) return;
+    let im = null;
+    for (let d = 0; d < TOTAL && !im; d++) { for (const j of [f - d, f + d]) { const c = frames[j]; if (c && c.complete && c.naturalWidth) { im = c; break; } } }
+    if (!im) return;
     curF = f;
     pctx.drawImage(im, 0, 0, pc.width, pc.height);
     bctx.drawImage(im, 0, 0, bc.width, bc.height);
     const sec = f / (TOTAL - 1) * 14;
-    $('#hudTc').textContent = `00:00:${String(Math.floor(sec)).padStart(2,'0')}:${String(Math.floor((sec % 1) * 25)).padStart(2,'0')}`;
-    $('#hudBar').style.transform = `scaleX(${f / (TOTAL - 1)})`;
+    hudTc.textContent = `00:00:${String(Math.floor(sec)).padStart(2,'0')}:${String(Math.floor((sec % 1) * 25)).padStart(2,'0')}`;
+    hudBar.style.transform = `scaleX(${(f / (TOTAL - 1)).toFixed(3)})`;
   }
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadFrames()), { rootMargin: '150% 0px' }).observe(pilot);
-  function pilotFrame(){
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadFrames()), { rootMargin: '200% 0px' }).observe(pilot);
+  function pilotFrame(y){
     if (!loaded) return;
-    const r = pilot.getBoundingClientRect(), span = r.height - H();
-    const t = Math.min(1, Math.max(0, -r.top / span));
-    draw(Math.round(t * (TOTAL - 1)));
+    const top = M.pilot - y;
+    if (top > VH || top < -M.pilotH) return;
+    const t = Math.min(1, Math.max(0, -top / (M.pilotH - VH)));
+    wantF = Math.round(t * (TOTAL - 1));
+    draw(wantF);
   }
 
   /* contadores */
@@ -587,10 +611,10 @@ p{margin:0}
   }
 
   /* aparición al entrar en pantalla */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); $$('.cnt', e.target).forEach(count); io.unobserve(e.target); } }), { threshold: .15 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); $$('.cnt', e.target).forEach(count); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
   $$('.up').forEach(el => io.observe(el));
 
-  /* galería: tres filas sin repetir, que se mueven con el scroll */
+  /* galería: tres filas sin repetir que se deslizan solas y aceleran con el scroll */
   const S = n => `media/stills/${n}.jpg`, F = n => `media/fotos/${n}.jpg`;
   const rows = {
     r1: ['bike-10','bike-17','bike-24','bike-3','bike-31','bike-38','bike-45','bike-52','bike-59','bike-66','bike-73','bike-80'].map(S),
@@ -598,42 +622,69 @@ p{margin:0}
     r3: ['mclaren-0.8','mclaren-4.2','mclaren-6.5','mclaren-7.5','mclaren-9.3','mclaren-11.5','mclaren-12.8','mclaren-19.5','tri-2'].map(S).concat(['f34','f30','f36','f33','f31'].map(F)),
   };
   Object.entries(rows).forEach(([id, list]) => {
-    const html = list.map(src => `<img src="${src}" alt="" loading="lazy">`).join('');
+    const html = list.map(src => `<img data-src="${src}" alt="" decoding="async">`).join('');
     $('#' + id).innerHTML = html + html;
   });
-  const reelRows = $$('.reel .row');
-  const offs = reelRows.map(() => 0);
-  let lastY = scrollY, vel = 0;
-  function reelFrame(dt){
-    vel += ((scrollY - lastY) - vel) * .1; lastY = scrollY;
+  const gal = $('#galeria'), reelRows = $$('.reel .row'), offs = reelRows.map(() => 0), widths = reelRows.map(() => 0);
+  const measureReels = () => reelRows.forEach((row, i) => widths[i] = row.scrollWidth / 2);
+  new IntersectionObserver((es, ob) => es.forEach(e => {
+    if (!e.isIntersecting) return; ob.disconnect();
+    $$('img[data-src]', gal).forEach(im => { im.onload = () => { clearTimeout(measureReels.t); measureReels.t = setTimeout(measureReels, 120); }; im.src = im.dataset.src; });
+  }), { rootMargin: '150% 0px' }).observe(gal);
+  let vel = 0;
+  function reelFrame(y, dy, dt){
+    vel += (dy - vel) * .1;
+    const top = M.gal - y;
+    if (top > VH || top < -M.galH) return;
     reelRows.forEach((row, i) => {
-      const sp = +row.dataset.speed, w = row.scrollWidth / 2;
+      const w = widths[i]; if (!w) return;
+      const sp = +row.dataset.speed;
       offs[i] -= (sp * 0.6 + sp * vel * 0.15) * dt * .06;
-      if (offs[i] <= -w) offs[i] += w; if (offs[i] > 0) offs[i] -= w;
-      row.style.transform = `translate3d(${offs[i]}px,0,0)`;
+      offs[i] = ((offs[i] % w) - w) % w;
+      row.style.transform = `translate3d(${offs[i].toFixed(1)}px,0,0)`;
     });
   }
 
-  /* parallax de las tarjetas y de la foto */
-  function parallax(){
-    $$('.card img').forEach(im => { const r = im.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > H()) return; const t = (r.top + r.height / 2 - H() / 2) / H(); im.style.transform = `translate3d(0,${t * -6}%,0)`; });
-    const a = $('#aboutImg'), r = a.parentNode.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < H()) a.style.transform = `translate3d(0,${((r.top + r.height/2 - H()/2) / H()) * -10}%,0)`;
+  /* parallax de las tarjetas y de la foto (posiciones guardadas, sin medir en cada fotograma) */
+  const cardImgs = $$('.card img'), aboutImg = $('#aboutImg');
+  function parallax(y){
+    cardImgs.forEach((im, i) => { const top = M.cards[i] - y; if (top > VH || top < -M.cardH) return; const t = (top + M.cardH / 2 - VH / 2) / VH; im.style.transform = `translate3d(0,${(t * -6).toFixed(2)}%,0)`; });
+    const top = M.about - y;
+    if (top < VH && top > -M.aboutH) aboutImg.style.transform = `translate3d(0,${(((top + M.aboutH / 2 - VH / 2) / VH) * -10).toFixed(2)}%,0)`;
   }
 
-  /* en móvil el dron se aparta mientras se lee (vive en la franja de arriba, donde empieza el texto) */
-  const c3d = $('#escena3d'), libres = ['#trabajos','#proceso','#contacto'].map(s => $(s));
-  function dronMovil(){
+  /* móvil: el dron se ve en los vídeos y en el cierre; mientras se lee, se aparta (una sola vez, con fundido) */
+  const c3d = $('#escena3d');
+  function dronMovil(y){
     if (!mobile()) { c3d.classList.remove('lee'); return; }
-    const y = H() * .3;
-    const fuera = !libres.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
-    c3d.classList.toggle('lee', fuera);
+    const lee = y > M.wrapEnd - VH * .5 && y < M.contacto - VH * .5;
+    if (c3d.classList.contains('lee') !== lee) c3d.classList.toggle('lee', lee);
   }
+
+  function measure(){
+    VH = probe.offsetHeight || innerHeight;
+    M.wrap = absTop(wrap); M.wrapEnd = M.wrap + wrap.offsetHeight - VH;
+    M.say = absTop(say); M.sayH = say.offsetHeight;
+    M.pilot = absTop(pilot); M.pilotH = pilot.offsetHeight;
+    M.gal = absTop(gal); M.galH = gal.offsetHeight;
+    M.cards = cardImgs.map(im => absTop(im.parentNode)); M.cardH = cardImgs[0].parentNode.offsetHeight;
+    M.about = absTop(aboutImg.parentNode); M.aboutH = aboutImg.parentNode.offsetHeight;
+    M.contacto = absTop($('#contacto'));
+    measureReels();
+    lastY = -1;
+  }
+  measure();
+  addEventListener('load', measure);
+  document.fonts && document.fonts.ready.then(measure);
+  // en el móvil la barra del navegador cambia el alto al hacer scroll: solo se vuelve a medir si cambia el ancho
+  addEventListener('resize', () => { if (mobile() && innerWidth === VW) return; VW = innerWidth; clearTimeout(measure.t); measure.t = setTimeout(measure, 150); });
 
   let prev = performance.now();
   (function loop(now){
     const dt = Math.min(64, now - prev); prev = now;
-    scenesFrame(); sayFrame(); dronMovil(); pilotFrame(); reelFrame(dt); parallax();
+    const y = scrollY, dy = lastY < 0 ? 0 : y - lastY;
+    if (y !== lastY) { scenesFrame(y); sayFrame(y); dronMovil(y); pilotFrame(y); parallax(y); lastY = y; }
+    reelFrame(y, dy, dt);
     requestAnimationFrame(loop);
   })(prev);
 
