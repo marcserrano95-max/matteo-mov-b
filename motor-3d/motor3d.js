@@ -776,6 +776,8 @@ function iniciar3D({ main, canvas, cfg, secciones, estados, defs, api, lenis, re
   let giro = 0;
   const reloj = new THREE.Timer();
 
+  const movilLibre = main.dataset.movil === 'libre';
+  const MX = movilLibre ? 0.3 : 0.25, MY = movilLibre ? 0.8 : 0.2;
   function render(tiempo) {
     if (document.hidden) return;
     reloj.update();
@@ -794,10 +796,12 @@ function iniciar3D({ main, canvas, cfg, secciones, estados, defs, api, lenis, re
       const pxPorUnidad = innerHeight / (2 * dist * Math.tan(camara.fov * RAD / 2));
       // Altura del objeto en pantalla acotada al 26-32 % (conserva la variación entre secciones sin taparlo todo)
       const altoNatural = 2.2 * Math.max(estado.escala, 0.05) * 0.62 * pxPorUnidad;
-      const alto = clamp(altoNatural, 0.26 * innerHeight, 0.32 * innerHeight);
+      // data-movil="libre": el objeto recorre toda la pantalla (sube y baja) y es más pequeño
+      const alto = movilLibre ? clamp(altoNatural * 0.6, 0.1 * innerHeight, 0.15 * innerHeight)
+        : clamp(altoNatural, 0.26 * innerHeight, 0.32 * innerHeight);
       escalaMovil = alto / (2.2 * Math.max(estado.escala, 0.05) * pxPorUnidad);
-      raiz.position.y = (0.20 * innerHeight) / pxPorUnidad;
-      pivote.position.set(estado.px * 0.25, (estado.py + arcoY) * 0.2, estado.pz);
+      raiz.position.y = movilLibre ? 0 : (0.20 * innerHeight) / pxPorUnidad;
+      pivote.position.set(estado.px * MX, (estado.py + arcoY) * MY, estado.pz);
       pivote.scale.setScalar(estado.escala * escalaMovil);
     } else {
       raiz.position.y = 0;
@@ -850,7 +854,7 @@ function iniciar3D({ main, canvas, cfg, secciones, estados, defs, api, lenis, re
       if (!g.visible) return;
       const px = estado[k(i, 'px')], pz = estado[k(i, 'pz')];
       const py = estado[k(i, 'py')] + estado[k(i, 'arco')] * Math.sin(Math.PI * clamp(estado[k(i, 't')], 0, 1));
-      g.position.set(esMovil ? px * 0.25 : px, esMovil ? py * 0.2 : py, pz);
+      g.position.set(esMovil ? px * MX : px, esMovil ? py * MY : py, pz);
       g.rotation.set(estado[k(i, 'rx')], estado[k(i, 'ry')], estado[k(i, 'rz')]);
       if (ex.estela) actualizarEstela(ex, progreso, op > 0.5);
       // Al aparecer crece (de 0,6 a 1): el fundido solo no se nota en un objeto sólido

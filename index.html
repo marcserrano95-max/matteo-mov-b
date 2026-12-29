@@ -50,6 +50,7 @@ p{margin:0}
 
 /* el dron 3D vuela por encima de las escenas, nunca recibe clics */
 #escena3d{z-index:46!important}
+[data-motor3d]{z-index:auto!important}
 .m3d-progreso{display:none}
 .marca{position:absolute!important;left:0;width:1px;height:1px;min-height:0!important;padding:0!important;margin:0!important;display:block!important;pointer-events:none}
 
@@ -188,6 +189,53 @@ p{margin:0}
 .reel img:hover{filter:none;transform:scale(1.02)}
 .reel .row.tall img{height:44vh}
 
+
+/* el texto de los bloques va por encima del dron: el dron pasa por detrás, nunca lo tapa */
+.blk > :not(.marca){position:relative;z-index:47}
+
+/* ruta de vuelo (para quién) */
+.ruta{position:relative;height:420vh;border-top:1px solid var(--line)}
+.ruta .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.rhead{position:absolute;top:28px;left:calc(var(--bar) + 40px);right:56px;display:flex;justify-content:space-between;color:var(--mute);z-index:3}
+.rhead b{color:var(--acc);font-weight:500}
+.track{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;gap:4vw;padding:0 10vw 0 calc(var(--bar) + 40px);will-change:transform}
+.track .intro{flex:none;width:42vw}
+.track .intro h3{font-size:clamp(60px,8vw,150px)}
+.track .intro p{color:var(--mute);margin-top:28px;max-width:30ch;font-size:16px}
+.pan{flex:none;position:relative;width:62vw;height:72vh;overflow:hidden;background:#111}
+.pan .media{position:absolute;inset:0;will-change:transform}
+.pan video{width:100%;height:100%;object-fit:cover}
+.pan:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.05) 60%);pointer-events:none}
+.pan .num{position:absolute;top:22px;right:28px;z-index:2;font-family:var(--big);font-size:clamp(60px,8vw,150px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.75)}
+.pan .txt{position:absolute;left:34px;right:34px;bottom:30px;z-index:2;will-change:transform}
+.pan h4{font-size:clamp(52px,6.6vw,124px);margin:12px 0 16px;hyphens:manual}
+.pan p{max-width:40ch;color:rgba(244,241,234,.86);font-size:15px}
+.pan .ex{color:var(--faint);margin-top:12px}
+.path{position:absolute;left:calc(var(--bar) + 40px);right:56px;bottom:34px;height:2px;background:var(--line);z-index:3}
+.path b{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.path i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);transform:translateX(-50%);transition:background .3s,border-color .3s}
+.path i.on{background:var(--acc);border-color:var(--acc)}
+
+/* túnel de fotogramas */
+.tunel{position:relative;height:480vh;border-top:1px solid var(--line)}
+.tunel .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#191919 0%,#0b0b0b 70%)}
+.space{position:absolute;inset:0;perspective:900px;perspective-origin:50% 50%}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.world img{position:absolute;left:0;top:0;width:30vw;height:auto;backface-visibility:hidden;visibility:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.tframe{position:absolute;inset:22px 22px 22px calc(var(--bar) + 22px);pointer-events:none;z-index:2}
+.tframe i{position:absolute;width:26px;height:26px;border:1.5px solid rgba(244,241,234,.6)}
+.tframe i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.tframe i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.tframe i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.tframe i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.tt{position:absolute;left:calc(var(--bar) + 56px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:3;pointer-events:none;will-change:opacity,transform}
+.tt h3{font-size:clamp(64px,9vw,170px);margin-top:20px}
+.tt p{color:var(--mute);margin-top:26px}
+.tend{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:3;opacity:0;pointer-events:none;text-align:center}
+.tend .serif{font-size:clamp(28px,3vw,48px)}
+.tend a{font-size:clamp(50px,9vw,170px);transition:color .25s}
+.tend a:hover{color:var(--acc)}
+.thud{position:absolute;left:calc(var(--bar) + 56px);right:60px;bottom:40px;display:flex;justify-content:space-between;color:var(--mute);z-index:3}
+.thud .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;animation:blink 1.2s steps(2) infinite}
+
 /* equipo */
 .kit{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
 .kit ul{list-style:none;border-top:1px solid var(--line)}
@@ -234,9 +282,7 @@ p{margin:0}
 }
 @media (max-width:809px){
   :root{--bar:0px}
-  #escena3d{transition:opacity .8s ease}
   .grain{display:none}
-  #escena3d.lee{opacity:0!important}
   .bar{top:auto;left:0;right:0;bottom:0;width:auto;height:56px;flex-direction:row;padding:0 14px}
   .bar nav{flex-direction:row;gap:16px}
   .bar nav a{writing-mode:horizontal-tb;transform:none}
@@ -266,6 +312,21 @@ p{margin:0}
   .about{grid-template-columns:1fr}
   .about .pic{width:78%}
   .player .t,.player .scr{padding-left:16px;padding-right:16px}
+  .rhead{left:18px;right:18px;top:20px}
+  .track{gap:5vw;padding:0 8vw 0 18px}
+  .track .intro{width:80vw}
+  .track .intro h3{font-size:58px}
+  .pan{width:84vw;height:62vh}
+  .pan h4{font-size:46px}
+  .pan .txt{left:20px;right:20px;bottom:22px}
+  .pan .num{font-size:56px;right:18px;top:16px}
+  .path{left:18px;right:18px;bottom:84px}
+  .world img{width:46vw}
+  .tframe{inset:14px 14px 70px 14px}
+  .tt{left:26px}
+  .tt h3{font-size:60px}
+  .thud{left:26px;right:26px;bottom:84px;font-size:10px}
+  .tend a{font-size:44px}
 }
 @media (prefers-reduced-motion:reduce){.grain,.rec i{animation:none}.up{opacity:1;transform:none}}
 </style>
@@ -281,6 +342,7 @@ p{margin:0}
     <a href="#trabajos">Trabajos</a>
     <a href="#pilota" class="hm">Pilota</a>
     <a href="#para-quien" class="hm">Para quién</a>
+    <a href="#galeria" class="hm">Fotos</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -290,7 +352,7 @@ p{margin:0}
 </aside>
 <div class="clock mono" aria-label="Hora local"><i></i><span>Barcelona · Roma</span><span id="clock">00:00:00</span></div>
 
-<main id="top" data-motor3d data-modelo="media/dron.glb" data-acento="#ff4a1c" data-fondo="#0b0b0b" data-sombra="no"
+<main id="top" data-motor3d data-modelo="media/dron.glb" data-acento="#ff4a1c" data-fondo="#0b0b0b" data-sombra="no" data-movil="libre"
       data-objetos='[{"id":"vuelo","tipo":"copia","de":"estrella","estela":{"color":"#ff4a1c","guion":0.14,"hueco":0.1,"opacidad":0.9}}]'>
 
 <!-- 1 · ESCENAS DE VÍDEO -->
@@ -361,7 +423,8 @@ p{margin:0}
 
 <!-- 2 · MANIFIESTO -->
 <section class="blk manifest" id="como-trabajo">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.75,0.1,0.6],"rot":[24,200,-6],"escala":0.7,"arco":0.2,"luz":1.8}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.75,0.35,0.6],"rot":[24,200,-6],"escala":0.7,"arco":0.2,"luz":1.8}'></div>
+  <div class="m3d-seccion marca" style="top:55%" data-3d='{"pos":[1.3,-0.9,0.5],"rot":[34,250,12],"escala":0.6,"arco":0.15}'></div>
   <div class="lab mono"><span><b>06</b> — Cómo trabajo</span><span>Desde dentro de la carrera</span></div>
   <p class="say" id="say">El público ve la carrera desde la valla. Yo la grabo desde dentro: <k>a la altura del esfuerzo,</k> a un metro de la rueda, <k>a ras de la cresta.</k></p>
   <div class="cols">
@@ -372,8 +435,8 @@ p{margin:0}
 
 <!-- 3 · PILOTA TÚ -->
 <section class="pilot" id="pilota">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[-2.0,-1.05,0],"rot":[20,60,-8],"escala":0.3,"arco":0}'></div>
-    <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[-2.0,-1.05,0],"rot":[20,100,-8],"escala":0.3}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.4,1.05,0],"rot":[16,-30,-6],"escala":0.3,"arco":0.2}'></div>
+    <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[1.4,1.05,0],"rot":[16,30,6],"escala":0.3}'></div>
   <div class="sticky">
     <canvas class="back" id="pilotBack" width="9" height="16"></canvas>
     <div class="left">
@@ -397,7 +460,7 @@ p{margin:0}
 
 <!-- 4 · CIFRAS -->
 <section class="blk" id="cifras">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.4,-0.9,0.3],"rot":[18,20,-6],"escala":0.42,"arco":0.15}'></div>
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.2,-0.85,0.3],"rot":[18,20,-6],"escala":0.42,"arco":0.2}'></div>
   <div class="lab mono"><span><b>08</b> — En cifras</span><span>Datos reales</span></div>
   <div class="stats">
     <div class="up"><div class="num"><span class="cnt" data-to="2">0</span><small>bases</small></div><p>Barcelona y Roma. Y disponible para viajar donde esté la historia.</p></div>
@@ -407,16 +470,27 @@ p{margin:0}
   </div>
 </section>
 
-<!-- 5 · PARA QUIÉN -->
-<section class="blk" id="para-quien">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.3,0.9,0.2],"rot":[22,-30,6],"escala":0.45,"arco":0.15}'></div>
-  <div class="lab mono"><span><b>09</b> — Para quién</span><span>Cuatro tipos de proyecto</span></div>
-  <h3 class="big up" style="margin-bottom:64px">Si se mueve,<br><span class="serif acc">se puede contar.</span></h3>
-  <div class="who">
-    <article class="card up"><img src="media/stills/tri-8.jpg" alt="Triatleta llegando a meta" loading="lazy"><div class="c"><span class="mono">01</span><h4>Carreras y eventos</h4><p>Triatlón, ciclismo, trail, HYROX. El resumen que quieren compartir los participantes y los patrocinadores.</p><p class="ex mono">Ej. Alpe Triathlon</p></div></article>
-    <article class="card up d1"><img src="media/stills/mclaren-19.5.jpg" alt="Curva del Circuit de Barcelona-Catalunya" loading="lazy"><div class="c"><span class="mono">02</span><h4>Marcas deportivas</h4><p>Piezas para redes y campañas con estética de cine y ritmo de deporte.</p><p class="ex mono">Ej. Un día con McLaren</p></div></article>
-    <article class="card up d2"><img src="media/stills/gambia-7.jpg" alt="Playa de pescadores en Gambia" loading="lazy"><div class="c"><span class="mono">03</span><h4>Documentales</h4><p>Historias de personas y lugares, con tiempo para mirar y escuchar.</p><p class="ex mono">Ej. Gambia</p></div></article>
-    <article class="card up d3"><img src="media/stills/bike-52.jpg" alt="Ciclista mirando el mar" loading="lazy"><div class="c"><span class="mono">04</span><h4>Turismo y destinos</h4><p>Rutas, paisajes y experiencias que dan ganas de ir.</p><p class="ex mono">Ej. Bikepacking</p></div></article>
+<!-- 5 · PARA QUIÉN: ruta de vuelo horizontal, el dron recorre los 4 paneles -->
+<section class="ruta" id="para-quien">
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[0.9,1.2,0.4],"rot":[10,70,-22],"escala":0.38,"arco":0.2}'></div>
+  <div class="m3d-seccion marca" style="top:22%" data-3d='{"pos":[1.9,0.95,0.5],"rot":[12,110,22],"escala":0.4,"arco":0.45}'></div>
+  <div class="m3d-seccion marca" style="top:44%" data-3d='{"pos":[-1.6,-0.2,0.6],"rot":[10,60,-24],"escala":0.44,"arco":0.4}'></div>
+  <div class="m3d-seccion marca" style="top:66%" data-3d='{"pos":[1.8,0.85,0.4],"rot":[14,120,20],"escala":0.4,"arco":0.45}'></div>
+  <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[-0.4,1.0,0.5],"rot":[16,170,-6],"escala":0.4,"arco":0.3}'></div>
+  <div class="sticky">
+    <div class="rhead mono"><span><b>09</b> — Para quién</span><span id="wpLabel">Ruta de vuelo · WP 00 / 04</span></div>
+    <div class="track" id="track">
+      <div class="intro"><h3 class="big">Si se mueve,<br><span class="serif acc">se puede contar.</span></h3><p>Cuatro tipos de proyecto, cuatro puntos de la ruta. Baja y vuela por ellos.</p></div>
+      <article class="pan"><div class="media"><video data-src="media/ruta-carreras.mp4" poster="media/ruta-carreras.jpg" muted loop playsinline preload="none"></video></div><span class="num">01</span>
+        <div class="txt"><span class="mono acc">WP 01</span><h4 class="big">Carreras<br>y eventos</h4><p>Triatlón, ciclismo, trail. El resumen que quieren compartir los participantes y los patrocinadores.</p><p class="ex mono">Ej. Alpe Triathlon</p></div></article>
+      <article class="pan"><div class="media"><video data-src="media/ruta-marcas.mp4" poster="media/ruta-marcas.jpg" muted loop playsinline preload="none"></video></div><span class="num">02</span>
+        <div class="txt"><span class="mono acc">WP 02</span><h4 class="big">Marcas<br>deportivas</h4><p>Piezas para redes y campañas con estética de cine y ritmo de deporte.</p><p class="ex mono">Ej. Un día con McLaren</p></div></article>
+      <article class="pan"><div class="media"><video data-src="media/ruta-docu.mp4" poster="media/ruta-docu.jpg" muted loop playsinline preload="none"></video></div><span class="num">03</span>
+        <div class="txt"><span class="mono acc">WP 03</span><h4 class="big">Documen&shy;tales</h4><p>Historias de personas y lugares, con tiempo para mirar y escuchar.</p><p class="ex mono">Ej. Gambia</p></div></article>
+      <article class="pan"><div class="media"><video data-src="media/ruta-turismo.mp4" poster="media/ruta-turismo.jpg" muted loop playsinline preload="none"></video></div><span class="num">04</span>
+        <div class="txt"><span class="mono acc">WP 04</span><h4 class="big">Turismo<br>y destinos</h4><p>Rutas, paisajes y experiencias que dan ganas de ir.</p><p class="ex mono">Ej. Bikepacking</p></div></article>
+    </div>
+    <div class="path" id="path"><b id="pathFill"></b></div>
   </div>
 </section>
 
@@ -434,14 +508,19 @@ p{margin:0}
   </ol>
 </section>
 
-<!-- 7 · GALERÍA -->
-<section class="blk" id="galeria">
-  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[1.6,0.55,0.2],"rot":[22,-60,0],"escala":0.36,"arco":0.15,"objetos":{"vuelo":{"opacidad":0,"pos":[4.6,0.8,0.6]}}}'></div>
-  <div class="lab mono"><span><b>11</b> — Fotogramas</span><span>Dolomitas · Gambia · Barcelona · Nepal · Camboya · Roma</span></div>
-  <h3 class="big up" style="margin-bottom:56px">Cada toma,<br><span class="serif">una foto.</span></h3>
-  <div class="reel"><div class="row" data-speed="0.35" id="r1"></div></div>
-  <div class="reel"><div class="row tall" data-speed="-0.25" id="r2"></div></div>
-  <div class="reel"><div class="row" data-speed="0.45" id="r3"></div></div>
+<!-- 7 · GALERÍA: vuelo FPV entre los fotogramas, detrás del dron -->
+<section class="tunel" id="galeria">
+  <div class="m3d-seccion marca" style="top:0" data-3d='{"pos":[0.2,-0.55,1.4],"rot":[10,180,0],"escala":0.34,"arco":0.2,"objetos":{"vuelo":{"opacidad":0,"pos":[4.6,0.8,0.6]}}}'></div>
+  <div class="m3d-seccion marca" style="top:30%" data-3d='{"pos":[0.7,-0.25,0.6],"rot":[6,165,-18],"escala":0.3,"arco":0.25}'></div>
+  <div class="m3d-seccion marca" style="top:60%" data-3d='{"pos":[-0.6,-0.45,0.8],"rot":[8,195,18],"escala":0.3,"arco":0.25}'></div>
+  <div class="m3d-seccion marca" style="top:calc(100% - 100vh)" data-3d='{"pos":[0.1,-0.75,1.6],"rot":[14,180,0],"escala":0.34,"arco":0.2}'></div>
+  <div class="sticky">
+    <div class="space"><div class="world" id="world"></div></div>
+    <div class="tframe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="tt" id="tunTitle"><span class="mono acc">11 — Fotogramas</span><h3 class="big">Cada toma,<br><span class="serif">una foto.</span></h3><p class="mono">Sigue al dron ↓</p></div>
+    <div class="tend" id="tunEnd"><span class="serif">Hay más vuelos en</span><a class="big" href="https://www.instagram.com/_matteo.mov/" target="_blank" rel="noopener">@_matteo.mov</a></div>
+    <div class="thud mono"><span><i class="dot"></i>FPV · Vuelo entre fotogramas</span><span id="tunCount">00 / 00</span></div>
+  </div>
 </section>
 
 <!-- 8 · EQUIPO -->
@@ -529,10 +608,14 @@ p{margin:0}
   const clipCache = [], barCache = [];
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
   scenes.forEach((sc, i) => sc.style.zIndex = i);
-  let last = -1;
+  let last = -1, scenesOff = false;
   function scenesFrame(y){
     const s = y - M.wrap;
-    if (s > N * VH + VH && last === N - 1) return;          // ya pasadas: no se toca nada
+    if (s > N * VH + VH || s < -VH) {                         // fuera de las escenas: vídeos en pausa
+      if (!scenesOff) { scenes.forEach(sc => $$('video', sc).forEach(v => v.pause())); scenesOff = true; last = -1; }
+      return;
+    }
+    scenesOff = false;
     const u = Math.max(0, s) / VH;
     const k = Math.min(N - 1, Math.floor(u)), p = Math.min(1, u - k);
     for (let i = 0; i < N; i++) {
@@ -570,36 +653,35 @@ p{margin:0}
     words.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
-  /* pilota tú: secuencia de 120 fotogramas */
+  /* pilota tú: 120 fotogramas; el vuelo se desliza (funde un fotograma con el siguiente) en vez de saltar */
   const TOTAL = 120, frames = [], pilot = $('#pilota'), pc = $('#pilot'), pctx = pc.getContext('2d'), bc = $('#pilotBack'), bctx = bc.getContext('2d');
   const hudTc = $('#hudTc'), hudBar = $('#hudBar');
-  let loaded = false, curF = -1, wantF = 0;
+  let loaded = false, curF = 0, tgtF = 0, drawnF = -1;
   function loadFrames(){
     if (loaded) return; loaded = true;
-    // primero uno de cada 8 (el vuelo ya se puede recorrer), luego el resto
     const order = [...Array(TOTAL).keys()].sort((a, b) => (a % 8 ? 1 : 0) - (b % 8 ? 1 : 0) || a - b);
-    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { if (Math.abs(i - wantF) < 8) draw(wantF, true); }; im.src = `media/vuelo/${String(i + 1).padStart(4,'0')}.webp`; frames[i] = im; });
+    order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => { drawnF = -1; }; im.src = `media/vuelo/${String(i + 1).padStart(4,'0')}.webp`; frames[i] = im; });
   }
-  function draw(f, force){
-    if (f === curF && !force) return;
-    let im = null;
-    for (let d = 0; d < TOTAL && !im; d++) { for (const j of [f - d, f + d]) { const c = frames[j]; if (c && c.complete && c.naturalWidth) { im = c; break; } } }
-    if (!im) return;
-    curF = f;
-    pctx.drawImage(im, 0, 0, pc.width, pc.height);
-    bctx.drawImage(im, 0, 0, bc.width, bc.height);
-    const sec = f / (TOTAL - 1) * 14;
-    hudTc.textContent = `00:00:${String(Math.floor(sec)).padStart(2,'0')}:${String(Math.floor((sec % 1) * 25)).padStart(2,'0')}`;
-    hudBar.style.transform = `scaleX(${(f / (TOTAL - 1)).toFixed(3)})`;
-  }
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadFrames()), { rootMargin: '200% 0px' }).observe(pilot);
+  addEventListener('load', () => setTimeout(loadFrames, 600));
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && loadFrames()), { rootMargin: '250% 0px' }).observe(pilot);
+  const ok = im => im && im.complete && im.naturalWidth;
+  const near = i => { for (let d = 0; d < TOTAL; d++) { if (ok(frames[i - d])) return frames[i - d]; if (ok(frames[i + d])) return frames[i + d]; } return null; };
   function pilotFrame(y){
-    if (!loaded) return;
     const top = M.pilot - y;
-    if (top > VH || top < -M.pilotH) return;
-    const t = Math.min(1, Math.max(0, -top / (M.pilotH - VH)));
-    wantF = Math.round(t * (TOTAL - 1));
-    draw(wantF);
+    if (!loaded || top > VH || top < -M.pilotH) return;
+    tgtF = Math.min(1, Math.max(0, -top / (M.pilotH - VH))) * (TOTAL - 1);
+    const d = tgtF - curF;
+    curF = Math.abs(d) < .01 ? tgtF : curF + d * .2;
+    if (Math.abs(curF - drawnF) < .004) return;
+    drawnF = curF;
+    const i = Math.floor(curF), a = curF - i, A = near(i), B = near(Math.min(TOTAL - 1, i + 1));
+    if (!A) return;
+    pctx.globalAlpha = 1; pctx.drawImage(A, 0, 0, pc.width, pc.height);
+    if (B && B !== A && a > .02) { pctx.globalAlpha = a; pctx.drawImage(B, 0, 0, pc.width, pc.height); pctx.globalAlpha = 1; }
+    bctx.drawImage(A, 0, 0, bc.width, bc.height);
+    const sec = curF / (TOTAL - 1) * 14;
+    hudTc.textContent = `00:00:${String(Math.floor(sec)).padStart(2,'0')}:${String(Math.floor((sec % 1) * 25)).padStart(2,'0')}`;
+    hudBar.style.transform = `scaleX(${(curF / (TOTAL - 1)).toFixed(3)})`;
   }
 
   /* contadores */
@@ -614,77 +696,105 @@ p{margin:0}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); $$('.cnt', e.target).forEach(count); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
   $$('.up').forEach(el => io.observe(el));
 
-  /* galería: tres filas sin repetir que se deslizan solas y aceleran con el scroll */
-  const S = n => `media/stills/${n}.jpg`, F = n => `media/fotos/${n}.jpg`;
-  const rows = {
-    r1: ['bike-10','bike-17','bike-24','bike-3','bike-31','bike-38','bike-45','bike-52','bike-59','bike-66','bike-73','bike-80'].map(S),
-    r2: ['dolo-2','gambia-1','dolo-6',null,'dolo-10','gambia-4','dolo-14',null,'dolo-18','gambia-7','dolo-21','gambia-12'].map((n, i) => n ? S(n) : F(['f35','f29'][i === 3 ? 0 : 1])).concat([F('f32'), F('f37')]),
-    r3: ['mclaren-0.8','mclaren-4.2','mclaren-6.5','mclaren-7.5','mclaren-9.3','mclaren-11.5','mclaren-12.8','mclaren-19.5','tri-2'].map(S).concat(['f34','f30','f36','f33','f31'].map(F)),
-  };
-  Object.entries(rows).forEach(([id, list]) => {
-    const html = list.map(src => `<img data-src="${src}" alt="" decoding="async">`).join('');
-    $('#' + id).innerHTML = html + html;
-  });
-  const gal = $('#galeria'), reelRows = $$('.reel .row'), offs = reelRows.map(() => 0), widths = reelRows.map(() => 0);
-  const measureReels = () => reelRows.forEach((row, i) => widths[i] = row.scrollWidth / 2);
-  new IntersectionObserver((es, ob) => es.forEach(e => {
-    if (!e.isIntersecting) return; ob.disconnect();
-    $$('img[data-src]', gal).forEach(im => { im.onload = () => { clearTimeout(measureReels.t); measureReels.t = setTimeout(measureReels, 120); }; im.src = im.dataset.src; });
-  }), { rootMargin: '150% 0px' }).observe(gal);
-  let vel = 0;
-  function reelFrame(y, dy, dt){
-    vel += (dy - vel) * .1;
-    const top = M.gal - y;
-    if (top > VH || top < -M.galH) return;
-    reelRows.forEach((row, i) => {
-      const w = widths[i]; if (!w) return;
-      const sp = +row.dataset.speed;
-      offs[i] -= (sp * 0.6 + sp * vel * 0.15) * dt * .06;
-      offs[i] = ((offs[i] % w) - w) % w;
-      row.style.transform = `translate3d(${offs[i].toFixed(1)}px,0,0)`;
+  /* los vídeos de la ruta solo se reproducen cuando se ven */
+  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }), { rootMargin: '0px 30% 0px 30%' });
+  $$('.pan video').forEach(v => vio.observe(v));
+
+  /* ruta de vuelo: scroll vertical = vuelo horizontal por los 4 paneles */
+  const ruta = $('#para-quien'), track = $('#track'), pans = $$('.pan', track), pathFill = $('#pathFill'), wpLabel = $('#wpLabel'), path = $('#path');
+  const panMedia = pans.map(p => $('.media', p)), panTxt = pans.map(p => $('.txt', p));
+  pans.forEach(() => path.insertAdjacentHTML('beforeend', '<i></i>'));
+  const dots = $$('i', path);
+  let wpLast = -1;
+  function rutaFrame(y){
+    const top = M.ruta - y;
+    if (top > VH || top < -M.rutaH) return;
+    const t = Math.min(1, Math.max(0, -top / (M.rutaH - VH)));
+    const x = -t * M.travel;
+    track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    let best = -1, bestD = 1e9;
+    pans.forEach((p, i) => {
+      const dist = (M.panC[i] + x - VW / 2) / VW;
+      const e = Math.max(0, 1 - Math.abs(dist) * 1.3);
+      if (Math.abs(dist) < bestD) { bestD = Math.abs(dist); best = i; }
+      if (Math.abs(dist) > 1.4) return;
+      const ins = ((1 - e) * 9).toFixed(2);
+      p.style.clipPath = `inset(${ins}% 0 ${ins}% 0)`;
+      panMedia[i].style.transform = `translate3d(${(dist * -14).toFixed(2)}%,0,0) scale(${(1.22 - .12 * e).toFixed(3)})`;
+      panTxt[i].style.transform = `translate3d(${(dist * -90).toFixed(1)}px,0,0)`;
+      panTxt[i].style.opacity = Math.max(0, 1 - Math.abs(dist) * 1.6).toFixed(3);
     });
+    pathFill.style.transform = `scaleX(${t.toFixed(4)})`;
+    const wp = bestD < .35 ? best + 1 : 0;
+    if (wp !== wpLast) { wpLabel.textContent = `Ruta de vuelo · WP 0${wp} / 0${pans.length}`; dots.forEach((d, i) => d.classList.toggle('on', i < wp)); wpLast = wp; }
   }
 
-  /* parallax de las tarjetas y de la foto (posiciones guardadas, sin medir en cada fotograma) */
-  const cardImgs = $$('.card img'), aboutImg = $('#aboutImg');
-  function parallax(y){
-    cardImgs.forEach((im, i) => { const top = M.cards[i] - y; if (top > VH || top < -M.cardH) return; const t = (top + M.cardH / 2 - VH / 2) / VH; im.style.transform = `translate3d(0,${(t * -6).toFixed(2)}%,0)`; });
-    const top = M.about - y;
-    if (top < VH && top > -M.aboutH) aboutImg.style.transform = `translate3d(0,${(((top + M.aboutH / 2 - VH / 2) / VH) * -10).toFixed(2)}%,0)`;
-  }
-
-  /* móvil: el dron se ve en los vídeos y en el cierre; mientras se lee, se aparta (una sola vez, con fundido) */
-  const c3d = $('#escena3d');
-  function dronMovil(y){
-    if (!mobile()) { c3d.classList.remove('lee'); return; }
-    const lee = y > M.wrapEnd - VH * .5 && y < M.contacto - VH * .5;
-    if (c3d.classList.contains('lee') !== lee) c3d.classList.toggle('lee', lee);
+  /* túnel: vuelas detrás del dron entre los fotogramas */
+  const S = n => `media/stills/${n}.jpg`, F = n => `media/fotos/${n}.jpg`;
+  const tunSrc = [S('dolo-2'),S('bike-10'),F('f35'),S('mclaren-6.5'),S('gambia-1'),S('bike-31'),F('f33'),S('dolo-10'),S('mclaren-19.5'),S('bike-45'),F('f29'),S('gambia-7'),
+    S('tri-8'),S('dolo-18'),F('f34'),S('bike-52'),S('mclaren-11.5'),F('f31'),S('gambia-12'),S('dolo-6'),S('bike-66'),F('f36'),S('mclaren-0.8'),S('bike-17'),
+    F('f37'),S('dolo-21'),S('gambia-4'),F('f30'),S('bike-80'),S('mclaren-16.5'),F('f32'),S('bike-3')];
+  const tun = $('#galeria'), world = $('#world'), tunTitle = $('#tunTitle'), tunEnd = $('#tunEnd'), tunCount = $('#tunCount');
+  const DZ = 430, Z0 = 380;
+  let rnd = 7; const R = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const tunImgs = tunSrc.map((src, i) => {
+    const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.dataset.src = src;
+    const side = i % 2 ? 1 : -1, mob = mobile();
+    const x = side * (mob ? 16 + R() * 18 : 17 + R() * 22), yv = (R() - .5) * (mob ? 52 : 58), z = -(Z0 + i * DZ);
+    im.style.transform = `translate3d(calc(${x.toFixed(1)}vw - 50%),calc(${yv.toFixed(1)}vh - 50%),${z}px) rotate(${((R() - .5) * 6).toFixed(1)}deg)`;
+    world.appendChild(im); return { im, z, op: -1, vis: false };
+  });
+  const TRAVEL = Z0 + tunSrc.length * DZ + 300;
+  new IntersectionObserver((es, ob) => es.forEach(e => { if (!e.isIntersecting) return; ob.disconnect(); tunImgs.forEach(o => o.im.src = o.im.dataset.src); }), { rootMargin: '200% 0px' }).observe(tun);
+  let countLast = -1;
+  function tunelFrame(y){
+    const top = M.tun - y;
+    if (top > VH || top < -M.tunH) return;
+    const t = Math.min(1, Math.max(0, -top / (M.tunH - VH)));
+    const cam = t * TRAVEL;
+    world.style.transform = `translate3d(0,0,${cam.toFixed(1)}px)`;
+    let passed = 0;
+    tunImgs.forEach(o => {
+      const d = o.z + cam;                         // 0 = a la altura de la pantalla; negativo = al fondo
+      if (d > 0) passed++;
+      const op = d < -3400 || d > 760 ? 0 : d < -2400 ? (d + 3400) / 1000 : d > 380 ? (760 - d) / 380 : 1;
+      const vis = op > .01;
+      if (vis !== o.vis) { o.im.style.visibility = vis ? 'visible' : 'hidden'; o.vis = vis; }
+      if (vis && Math.abs(op - o.op) > .02) { o.im.style.opacity = op.toFixed(2); o.op = op; }
+    });
+    const tt = Math.max(0, 1 - t / .1);
+    tunTitle.style.opacity = tt.toFixed(3); tunTitle.style.transform = `translate3d(0,${((1 - tt) * -40).toFixed(1)}px,0)`;
+    const te = Math.max(0, Math.min(1, (t - .9) / .08));
+    tunEnd.style.opacity = te.toFixed(3); tunEnd.style.pointerEvents = te > .5 ? 'auto' : 'none';
+    if (passed !== countLast) { tunCount.textContent = `${String(passed).padStart(2,'0')} / ${tunSrc.length}`; countLast = passed; }
   }
 
   function measure(){
-    VH = probe.offsetHeight || innerHeight;
+    VH = probe.offsetHeight || innerHeight; VW = innerWidth;
     M.wrap = absTop(wrap); M.wrapEnd = M.wrap + wrap.offsetHeight - VH;
     M.say = absTop(say); M.sayH = say.offsetHeight;
     M.pilot = absTop(pilot); M.pilotH = pilot.offsetHeight;
-    M.gal = absTop(gal); M.galH = gal.offsetHeight;
-    M.cards = cardImgs.map(im => absTop(im.parentNode)); M.cardH = cardImgs[0].parentNode.offsetHeight;
-    M.about = absTop(aboutImg.parentNode); M.aboutH = aboutImg.parentNode.offsetHeight;
-    M.contacto = absTop($('#contacto'));
-    measureReels();
+    track.style.transform = 'none';
+    M.ruta = absTop(ruta); M.rutaH = ruta.offsetHeight;
+    M.travel = Math.max(0, track.scrollWidth - VW);
+    M.panC = pans.map(p => p.offsetLeft + p.offsetWidth / 2);
+    const tr = M.rutaH - VH;   // cuándo queda centrado cada panel → puntos de la ruta
+    dots.forEach((d, i) => { const tc = Math.min(1, Math.max(0, (M.panC[i] - VW / 2) / M.travel)); d.style.left = (tc * 100).toFixed(2) + '%'; });
+    M.tun = absTop(tun); M.tunH = tun.offsetHeight;
     lastY = -1;
   }
   measure();
   addEventListener('load', measure);
   document.fonts && document.fonts.ready.then(measure);
   // en el móvil la barra del navegador cambia el alto al hacer scroll: solo se vuelve a medir si cambia el ancho
-  addEventListener('resize', () => { if (mobile() && innerWidth === VW) return; VW = innerWidth; clearTimeout(measure.t); measure.t = setTimeout(measure, 150); });
+  addEventListener('resize', () => { if (mobile() && innerWidth === VW) return; clearTimeout(measure.t); measure.t = setTimeout(measure, 150); });
 
   let prev = performance.now();
   (function loop(now){
-    const dt = Math.min(64, now - prev); prev = now;
-    const y = scrollY, dy = lastY < 0 ? 0 : y - lastY;
-    if (y !== lastY) { scenesFrame(y); sayFrame(y); dronMovil(y); pilotFrame(y); parallax(y); lastY = y; }
-    reelFrame(y, dy, dt);
+    prev = now;
+    const y = scrollY;
+    if (y !== lastY) { scenesFrame(y); sayFrame(y); rutaFrame(y); tunelFrame(y); lastY = y; }
+    pilotFrame(y);
     requestAnimationFrame(loop);
   })(prev);
 
